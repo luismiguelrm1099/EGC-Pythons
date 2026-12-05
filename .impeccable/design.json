@@ -1,0 +1,50 @@
+{
+  "name": "EGC Pythons Hybrid Editorial (Coco Chip & Basking Amber)",
+  "mode": "persuade-experience",
+  "colors": {
+    "dark": {
+      "deep": "#110c08",
+      "bg": "#16100b",
+      "surface": "#1f1711",
+      "raised": "#2a2018",
+      "ink": "#f5ede2",
+      "inkSecondary": "#cbbba8",
+      "inkMuted": "#9e8c78",
+      "accent": "#e0a346"
+    },
+    "light": {
+      "bg": "#f3ece1",
+      "surface": "#faf6f0",
+      "recessed": "#e7dccb",
+      "raised": "#efe5d6",
+      "ink": "#1e1610",
+      "inkSecondary": "#57473a",
+      "inkMuted": "#736050",
+      "accent": "#8a4916"
+    },
+    "brandBorder": {
+      "egcBlue": "#0c2175",
+      "lightEdge": "rgba(12, 33, 117, 0.34)",
+      "lightStrong": "rgba(12, 33, 117, 0.68)",
+      "darkEdge": "rgba(66, 99, 219, 0.46)",
+      "darkStrong": "rgba(94, 128, 240, 0.78)"
+    }
+  },
+  "typography": {
+    "display": "Bricolage Grotesque",
+    "sans": "Onest",
+    "mono": "JetBrains Mono"
+  },
+  "radii": {
+    "xs": "6px",
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "20px"
+  },
+  "motion": {
+    "easeOut": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "easeInOut": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "easeDrawer": "cubic-bezier(0.32, 0.72, 0, 1)"
+  }
+}
