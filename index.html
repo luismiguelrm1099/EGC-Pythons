@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Demo del catálogo de pitones bola de EGC Pythons.">
+<title>EGC Pythons | Catálogo de pitón bola</title>
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/catalog.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="/" aria-label="EGC Pythons, inicio"><img src="/assets/egc-logo.webp" alt="" width="56" height="56"><span>EGC Pythons</span></a>
+<nav aria-label="Principal"><a href="/#catalogo">Ejemplares</a><a href="/#contacto">Contacto</a></nav>
+<a class="social" href="https://www.instagram.com/egcpythons/">Instagram</a>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+<div class="wrap hero-layout">
+<div class="hero-copy">
+<h1 id="hero-title">Pitón <strong>bola</strong></h1>
+<p class="intro">Seis morfologías de <i>Python regius</i> en el catálogo de demostración de EGC Pythons.</p>
+<div class="hero-actions"><a class="button" href="#catalogo">Explorar ejemplares</a><div id="featured-action"></div></div>
+</div>
+<div class="gallery" id="gallery" role="group" aria-label="Galería de ejemplares destacados">
+<figure class="featured">
+<div class="gallery-stage">
+<img id="featured-img" src="/assets/specimens/01-cut.webp" alt="Pitón bola Mystic/Mojave Ultramel het Clown" width="1080" height="1080" fetchpriority="high">
+</div>
+<figcaption>
+<div class="feature-caption" aria-live="polite">
+<span id="feature-count">1 de 6</span>
+<a id="featured-link" href="/ejemplares/?codigo=EGC-001">Mystic/Mojave Ultramel het Clown</a>
+</div>
+<div class="hero-controls" aria-label="Cambiar ejemplar destacado">
+<button type="button" id="feature-prev" aria-label="Ejemplar anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+<button type="button" id="feature-next" aria-label="Siguiente ejemplar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+</figcaption>
+</figure>
+<div id="feature-thumbnails" aria-label="Seleccionar ejemplar" role="group"></div>
+</div>
+</div>
+</section>
+<section class="wrap catalog" id="catalogo" aria-labelledby="catalog-title">
+<h2 id="catalog-title">Catálogo de <strong>pitón bola</strong></h2>
+<p class="muted">Fotos de referencia. Los precios y la disponibilidad son demostrativos.</p>
+<div class="controls">
+<label>Buscar morfo o código<input id="search" type="search" placeholder="Ej. Spotnose"></label>
+<label>Sexo<select id="sex"><option value="">Todos</option><option>Hembra</option><option>Macho</option></select></label>
+<label>Estado<select id="status"><option value="">Todos</option><option>Disponible</option><option>Apartado</option><option>Vendido</option></select></label>
+</div>
+<div class="filter-summary">
+<p class="result" id="count" role="status"></p>
+<button type="button" id="reset-filters" hidden>Limpiar filtros</button>
+</div>
+<div class="grid" id="cards"></div>
+<noscript>Activa JavaScript para explorar el catálogo.</noscript>
+</section>
+<section class="contact" id="contacto"><div class="wrap contact-inner">
+<div><h2>Contacto</h2><p class="muted">Conoce los proyectos y novedades de EGC Pythons en Instagram.</p></div>
+<div class="contact-actions"><div id="whatsapp-contact"></div><a class="button outline" href="https://www.instagram.com/egcpythons/">@egcpythons</a></div>
+</div></section>
+</main>
+<footer class="wrap footer"><a class="brand" href="/"><img src="/assets/egc-logo.webp" alt="" width="56" height="56"><span>EGC Pythons</span></a><span>Demo de catálogo · Python regius</span></footer>
+</body>
+</html>
