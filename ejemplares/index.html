@@ -4,44 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Ficha individual de ejemplar Python regius en EGC Pythons">
+  <meta name="description" content="Ficha de ejemplar Python regius en EGC Pythons">
   <title>Ficha de ejemplar | EGC Pythons</title>
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/assets/vendor/gsap.min.js"></script>
-  <script defer src="/assets/vendor/ScrollTrigger.min.js"></script>
   <script type="module" src="/catalog.js"></script>
 </head>
 <body>
-  <header class="site-header" id="site-header" data-theme="dark">
+  <header class="site-header" id="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="EGC Pythons, inicio">
-        <span class="brand-mark">
+        <span class="brand-seal">
           <img src="/assets/egc-logo.webp" alt="" width="64" height="64">
         </span>
         <span class="brand-text">
           <span class="brand-name">EGC Pythons</span>
-          <span class="brand-sub">Reproducción selectiva · Python regius</span>
+          <span class="brand-sub">Python regius · Crianza selectiva</span>
         </span>
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
-        <a class="nav-link" href="/#terrario">Destacados</a>
-        <a class="nav-link" href="/#catalogo">Colección</a>
+        <a class="nav-link" href="/#catalogo">Ejemplares</a>
         <a class="nav-link" href="/#contacto">Proyectos</a>
       </nav>
 
       <div class="header-actions">
-        <a class="ig-link" href="https://www.instagram.com/egcpythons/" target="_blank" rel="noopener noreferrer">@egcpythons</a>
-        <a class="btn btn-sm btn-primary-dark header-cta" id="header-whatsapp" href="https://wa.me/529933953195" target="_blank" rel="noopener noreferrer">
+        <a class="icon-pill-btn header-ig-btn" href="https://www.instagram.com/egcpythons/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de EGC Pythons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a class="btn btn-sm btn-primary" id="header-whatsapp" href="https://wa.me/529933953195" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.6-.8L4 20l.9-4.1A8.5 8.5 0 1 1 20.5 11.5Z"/>
             <path stroke-linecap="round" d="M8.5 11.5h7M8.5 14h4"/>
           </svg>
           <span>WhatsApp</span>
         </a>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú de navegación">
+        <button type="button" class="icon-pill-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
           </svg>
@@ -50,38 +54,42 @@
     </div>
   </header>
 
-  <main id="ficha-root">
-    <section class="ficha-hero" data-header-surface="dark">
-      <div class="wrap">
-        <a class="ficha-breadcrumb" href="/#catalogo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="m15 6-6 6 6 6"/>
-          </svg>
-          <span>Volver a la colección</span>
-        </a>
-        <div id="ficha-hero-content">
-          <noscript><p>Activa JavaScript para visualizar la ficha del ejemplar.</p></noscript>
-        </div>
-      </div>
-    </section>
+  <main class="wrap ficha-main">
+    <a class="ficha-back" href="/#catalogo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m15 6-6 6 6 6"/>
+      </svg>
+      <span>Volver al catálogo</span>
+    </a>
 
-    <section class="ficha-details-section surface-light" id="ficha-details-section" data-header-surface="light" hidden>
-      <div class="wrap" id="ficha-details-content"></div>
+    <section id="ficha-root">
+      <noscript><p>Activa JavaScript para consultar la ficha del ejemplar.</p></noscript>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark">
-          <img src="/assets/egc-logo.webp" alt="" width="48" height="48">
-        </span>
-        <span class="brand-text">
-          <span class="brand-name" style="color: var(--dark-ink)">EGC Pythons</span>
-          <span class="brand-sub">Colección demostrativa · Python regius</span>
-        </span>
-      </a>
-      <span>Catálogo demostrativo · Reproducción y venta de Python regius</span>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="/">
+          <span class="brand-seal">
+            <img src="/assets/egc-logo.webp" alt="" width="64" height="64">
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">EGC Pythons</span>
+            <span class="brand-sub">Reproducción y venta de Python regius</span>
+          </span>
+        </a>
+
+        <div class="footer-actions">
+          <a class="btn btn-sm btn-primary" id="footer-whatsapp" href="https://wa.me/529933953195" target="_blank" rel="noopener noreferrer">+52 993 395 3195</a>
+          <a class="btn btn-sm btn-outline" href="https://www.instagram.com/egcpythons/" target="_blank" rel="noopener noreferrer">@egcpythons</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 EGC Pythons · Pitón bola (Python regius)</span>
+        <span>Demo de catálogo interactivo · Estructura compatible con NocoDB</span>
+      </div>
     </div>
   </footer>
 </body>

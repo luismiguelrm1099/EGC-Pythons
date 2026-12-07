@@ -1,135 +1,137 @@
 // ============================================================================
-// EGC Pythons — Interactive Coco-Chip Stage, GSAP Flip Catalog & Specimen Sheet
+// EGC Pythons — NocoDB-Ready Catalog & Moshe-Style 3-Slot Coco-Chip Carousel
 // ============================================================================
 
-const specimens = [
+/**
+ * Cuando conectes NocoDB en producción, completa `endpoint` y `token`.
+ * Mientras `endpoint` esté vacío, el sitio utiliza los 6 ejemplares locales.
+ * Columnas esperadas en NocoDB:
+ *   codigo, morfo, sexo, etapa, estado, precio, imagen
+ */
+const NOCODB_CONFIG = {
+  endpoint: '',
+  token: '',
+};
+
+const DEMO_SPECIMENS = [
   {
-    code: 'EGC-001',
-    morph: 'Mystic/Mojave Ultramel het Clown',
-    sex: 'Hembra',
-    ratio: '0.1',
-    stage: 'Juvenil',
-    status: 'Disponible',
-    price: 8500,
-    photo: '01',
+    codigo: 'EGC-001',
+    morfo: 'Mystic/Mojave Ultramel het Clown',
+    sexo: 'Hembra',
+    etapa: 'Juvenil',
+    estado: 'Disponible',
+    precio: 8500,
+    imagen: '/assets/specimens/01-cut.webp',
     width: 883,
     height: 776,
-    weightRef: '420 g',
-    feedingRef: 'Rata destetada descongelada cada 7 días',
-    geneTags: ['mystic', 'mojave', 'ultramel', 'clown'],
-    genes: [
-      { name: 'Mystic / Mojave', role: 'Co-dom (BEL)', inheritance: 'codom', detail: 'Complejo Blue Eyed Leucistic con contraste crema y dorsales definidos' },
-      { name: 'Ultramel', role: 'Recesivo', inheritance: 'recesivo', detail: 'Sustituye melanina negra por tonos caramelo tostado, lavanda y oro cálido' },
-      { name: 'het Clown', role: 'Portador 100%', inheritance: 'het', detail: 'Portadora genética verificada para proyectos Ultramel Clown' },
-    ],
-    posture: { shadowW: '62%', shadowH: '24%', shadowBottom: '8%', maxW: '78%', maxH: '88%', snakeY: '2%' },
+    posture: { shadowW: '62%', shadowH: '24%', shadowBottom: '6%', maxW: '84%', maxH: '88%', snakeY: '2%' },
   },
   {
-    code: 'EGC-002',
-    morph: 'Super Spotnose Clown het DG',
-    sex: 'Macho',
-    ratio: '1.0',
-    stage: 'Cría',
-    status: 'Disponible',
-    price: 9400,
-    photo: '02',
+    codigo: 'EGC-002',
+    morfo: 'Super Spotnose Clown het DG',
+    sexo: 'Macho',
+    etapa: 'Cría',
+    estado: 'Disponible',
+    precio: 9400,
+    imagen: '/assets/specimens/02-cut.webp',
     width: 1031,
     height: 820,
-    weightRef: '195 g',
-    feedingRef: 'Rata fuzz descongelada cada 6 días',
-    geneTags: ['spotnose', 'clown', 'dg'],
-    genes: [
-      { name: 'Super Spotnose', role: 'Súper Co-dom', inheritance: 'codom', detail: 'Forma homocigota (Power Ball) que transmite Spotnose al 100% de su descendencia' },
-      { name: 'Clown', role: 'Recesivo', inheritance: 'recesivo', detail: 'Rediseña el patrón cefálico y concentra banda dorsal de alto contraste' },
-      { name: 'het Desert Ghost', role: 'Portador 100%', inheritance: 'het', detail: 'Base clave para proyectos Desert Ghost Clown que conservan limpieza en edad adulta' },
-    ],
-    posture: { shadowW: '68%', shadowH: '25%', shadowBottom: '7%', maxW: '82%', maxH: '88%', snakeY: '2%' },
+    posture: { shadowW: '68%', shadowH: '25%', shadowBottom: '6%', maxW: '86%', maxH: '88%', snakeY: '2%' },
   },
   {
-    code: 'EGC-003',
-    morph: 'YB Hypo',
-    sex: 'Hembra',
-    ratio: '0.1',
-    stage: 'Juvenil',
-    status: 'Apartado',
-    price: 5200,
-    photo: '03',
+    codigo: 'EGC-003',
+    morfo: 'YB Hypo',
+    sexo: 'Hembra',
+    etapa: 'Juvenil',
+    estado: 'Apartado',
+    precio: 5200,
+    imagen: '/assets/specimens/03-cut.webp',
     width: 1040,
     height: 303,
-    weightRef: '380 g',
-    feedingRef: 'Rata pequeña descongelada cada 7 días',
-    geneTags: ['yb', 'hypo'],
-    genes: [
-      { name: 'Yellow Belly', role: 'Co-dom', inheritance: 'codom', detail: 'Intensifica las llamas laterales amarillas y limpia el vientre con borde ajedrezado' },
-      { name: 'Hypo (Ghost)', role: 'Recesivo', inheritance: 'recesivo', detail: 'Suaviza los pigmentos oscuros hacia tonos oliva, mostaza y ámbar satinado' },
-    ],
-    posture: { shadowW: '86%', shadowH: '16%', shadowBottom: '18%', maxW: '92%', maxH: '68%', snakeY: '10%' },
+    posture: { shadowW: '86%', shadowH: '16%', shadowBottom: '18%', maxW: '94%', maxH: '68%', snakeY: '10%' },
   },
   {
-    code: 'EGC-004',
-    morph: 'Chocolate Mojave DH Clown Hypo',
-    sex: 'Macho',
-    ratio: '1.0',
-    stage: 'Adulto',
-    status: 'Vendido',
-    price: 7200,
-    photo: '04',
+    codigo: 'EGC-004',
+    morfo: 'Chocolate Mojave DH Clown Hypo',
+    sexo: 'Macho',
+    etapa: 'Adulto',
+    estado: 'Vendido',
+    precio: 7200,
+    imagen: '/assets/specimens/04-cut.webp',
     width: 1040,
     height: 397,
-    weightRef: '1,150 g',
-    feedingRef: 'Rata mediana descongelada cada 12 días',
-    geneTags: ['chocolate', 'mojave', 'clown', 'hypo'],
-    genes: [
-      { name: 'Chocolate', role: 'Co-dom', inheritance: 'codom', detail: 'Oscurece y satura el dorso con tonos cacao profundo y marcaje nítido' },
-      { name: 'Mojave', role: 'Co-dom', inheritance: 'codom', detail: 'Abre medallones laterales claros que contrastan sobre la base Chocolate' },
-      { name: 'DH Clown Hypo', role: 'Doble Het', inheritance: 'het', detail: 'Reproductor doble portador para líneas Clown Ghost oscuras' },
-    ],
-    posture: { shadowW: '82%', shadowH: '19%', shadowBottom: '15%', maxW: '90%', maxH: '74%', snakeY: '8%' },
+    posture: { shadowW: '82%', shadowH: '19%', shadowBottom: '14%', maxW: '92%', maxH: '74%', snakeY: '8%' },
   },
   {
-    code: 'EGC-005',
-    morph: 'Huffman Fire Hypo het Ultramel',
-    sex: 'Hembra',
-    ratio: '0.1',
-    stage: 'Juvenil',
-    status: 'Disponible',
-    price: 7800,
-    photo: '05',
+    codigo: 'EGC-005',
+    morfo: 'Huffman Fire Hypo het Ultramel',
+    sexo: 'Hembra',
+    etapa: 'Juvenil',
+    estado: 'Disponible',
+    precio: 7800,
+    imagen: '/assets/specimens/05-cut.webp',
     width: 1040,
     height: 736,
-    weightRef: '460 g',
-    feedingRef: 'Rata pequeña descongelada cada 7 días',
-    geneTags: ['huffman', 'fire', 'hypo', 'ultramel'],
-    genes: [
-      { name: 'Huffman', role: 'Co-dom', inheritance: 'codom', detail: 'Reorganiza los anillos laterales con granulado fino y vientre despejado' },
-      { name: 'Fire', role: 'Co-dom', inheritance: 'codom', detail: 'Eleva la luminosidad crema a medida que el ejemplar gana talla' },
-      { name: 'Hypo', role: 'Recesivo', inheritance: 'recesivo', detail: 'Aporta acabado pastel aterciopelado sin perder definición de dibujo' },
-      { name: 'het Ultramel', role: 'Portador 100%', inheritance: 'het', detail: 'Lista para proyectos dobles recesivos Hypo Ultramel' },
-    ],
-    posture: { shadowW: '74%', shadowH: '24%', shadowBottom: '7%', maxW: '84%', maxH: '86%', snakeY: '3%' },
+    posture: { shadowW: '74%', shadowH: '24%', shadowBottom: '6%', maxW: '86%', maxH: '86%', snakeY: '3%' },
   },
   {
-    code: 'EGC-006',
-    morph: 'Fire YB het Ultramel',
-    sex: 'Macho',
-    ratio: '1.0',
-    stage: 'Cría',
-    status: 'Disponible',
-    price: 4900,
-    photo: '06',
+    codigo: 'EGC-006',
+    morfo: 'Fire YB het Ultramel',
+    sexo: 'Macho',
+    etapa: 'Cría',
+    estado: 'Disponible',
+    precio: 4900,
+    imagen: '/assets/specimens/06-cut.webp',
     width: 975,
     height: 820,
-    weightRef: '210 g',
-    feedingRef: 'Rata fuzz descongelada cada 6 días',
-    geneTags: ['fire', 'yb', 'ultramel'],
-    genes: [
-      { name: 'Fire', role: 'Co-dom', inheritance: 'codom', detail: 'Limpia pigmento oscuro y realza los flancos dorados desde etapa juvenil' },
-      { name: 'Yellow Belly', role: 'Co-dom', inheritance: 'codom', detail: 'Sinergia clásica FireFly/FireYB que enciende tonos ámbar en vientre y costados' },
-      { name: 'het Ultramel', role: 'Portador 100%', inheritance: 'het', detail: 'Macho base accesible para incorporar Fire y Yellow Belly en línea Ultramel' },
-    ],
-    posture: { shadowW: '70%', shadowH: '24%', shadowBottom: '8%', maxW: '80%', maxH: '88%', snakeY: '2%' },
+    posture: { shadowW: '70%', shadowH: '24%', shadowBottom: '6%', maxW: '84%', maxH: '88%', snakeY: '2%' },
   },
 ];
+
+const DEFAULT_POSTURE = {
+  shadowW: '68%',
+  shadowH: '24%',
+  shadowBottom: '8%',
+  maxW: '84%',
+  maxH: '84%',
+  snakeY: '2%',
+};
+
+function normalizeSpecimen(row, idx) {
+  const rawImg = Array.isArray(row.imagen) ? (row.imagen[0]?.signedUrl || row.imagen[0]?.url || '') : (row.imagen || '');
+  const sex = row.sexo || row.sex || 'Hembra';
+  return {
+    order: idx,
+    code: String(row.codigo || row.code || `EGC-${String(idx + 1).padStart(3, '0')}`),
+    morph: String(row.morfo || row.morph || 'Python regius'),
+    sex,
+    ratio: sex === 'Hembra' ? '0.1' : '1.0',
+    stage: String(row.etapa || row.stage || 'Juvenil'),
+    status: String(row.estado || row.status || 'Disponible'),
+    price: Number(row.precio ?? row.price ?? 0),
+    image: rawImg,
+    width: row.width || 1000,
+    height: row.height || 800,
+    posture: row.posture || DEFAULT_POSTURE,
+  };
+}
+
+async function loadSpecimens() {
+  if (NOCODB_CONFIG.endpoint) {
+    try {
+      const headers = NOCODB_CONFIG.token ? { 'xc-token': NOCODB_CONFIG.token } : {};
+      const res = await fetch(NOCODB_CONFIG.endpoint, { headers });
+      if (res.ok) {
+        const payload = await res.json();
+        const rows = Array.isArray(payload) ? payload : (payload.list || []);
+        if (rows.length > 0) return rows.map(normalizeSpecimen);
+      }
+    } catch {
+      // Fallback silencioso a datos locales de demostración
+    }
+  }
+  return DEMO_SPECIMENS.map(normalizeSpecimen);
+}
 
 const WHATSAPP_BASE = 'https://wa.me/529933953195';
 
@@ -141,10 +143,6 @@ const currencyFormatter = new Intl.NumberFormat('es-MX', {
 
 const formatPrice = (amount) => `${currencyFormatter.format(amount)} MXN`;
 
-const cutoutPath = (specimen) => `/assets/specimens/${specimen.photo}-cut.webp`;
-
-const locusLabel = (specimen) => `${specimen.genes.length} ${specimen.genes.length === 1 ? 'gen' : 'genes'}`;
-
 const postureStyle = (specimen) => {
   const p = specimen.posture;
   return `--shadow-w:${p.shadowW};--shadow-h:${p.shadowH};--shadow-bottom:${p.shadowBottom};--snake-max-w:${p.maxW};--snake-max-h:${p.maxH};--snake-y:${p.snakeY}`;
@@ -152,28 +150,26 @@ const postureStyle = (specimen) => {
 
 function whatsappUrl(specimen) {
   if (!specimen) {
-    return `${WHATSAPP_BASE}?text=${encodeURIComponent('Hola, EGC Pythons. Me gustaría resolver algunas dudas sobre sus nuevos nacimientos y proyectos en camino.')}`;
+    return `${WHATSAPP_BASE}?text=${encodeURIComponent('Hola, EGC Pythons. Tengo dudas sobre sus nuevos nacimientos y proyectos en camino.')}`;
   }
-  const message = specimen.status === 'Disponible'
-    ? `Hola, EGC Pythons. Me interesa el ejemplar ${specimen.morph} (${specimen.code}) que vi en el catálogo y me gustaría confirmar disponibilidad.`
+  const text = specimen.status === 'Disponible'
+    ? `Hola, EGC Pythons. Me interesa el ejemplar ${specimen.morph} (${specimen.code}) que vi en el catálogo. ¿Me puedes confirmar disponibilidad?`
     : `Hola, EGC Pythons. Vi el ejemplar ${specimen.morph} (${specimen.code}) y me gustaría preguntar por nuevos nacimientos o proyectos similares en camino.`;
-  return `${WHATSAPP_BASE}?text=${encodeURIComponent(message)}`;
+  return `${WHATSAPP_BASE}?text=${encodeURIComponent(text)}`;
 }
 
-function statusPillHtml(status, surface = 'light') {
+function statusPillHtml(status) {
   const slug = status.toLowerCase();
-  return `<span class="status-pill status-${slug}-${surface}"><span class="status-dot" aria-hidden="true"></span><span>${status}</span></span>`;
+  return `<span class="status-pill status-${slug}"><span class="status-dot" aria-hidden="true"></span><span>${status}</span></span>`;
 }
 
-// Register GSAP and plugins if present
+// GSAP Setup
 const gsap = window.gsap;
-const ScrollTrigger = window.ScrollTrigger;
 const Flip = window.Flip;
-const Draggable = window.Draggable;
 const Observer = window.Observer;
 
 if (gsap) {
-  const plugins = [ScrollTrigger, Flip, Draggable, Observer].filter(Boolean);
+  const plugins = [Flip, Observer].filter(Boolean);
   if (plugins.length) gsap.registerPlugin(...plugins);
 }
 
@@ -181,40 +177,15 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 const canHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)');
 
 // ============================================================================
-// 1. Global WhatsApp Links, Adaptive Header Theme & Mobile Popover Menu
+// 1. Global Links & Mobile Popover Menu
 // ============================================================================
 
-const headerWhatsapp = document.querySelector('#header-whatsapp');
-if (headerWhatsapp) headerWhatsapp.href = whatsappUrl();
-
-const contactWhatsapp = document.querySelector('#contact-whatsapp');
-if (contactWhatsapp) contactWhatsapp.href = whatsappUrl();
+['#header-whatsapp', '#projects-whatsapp', '#footer-whatsapp'].forEach((selector) => {
+  const el = document.querySelector(selector);
+  if (el) el.href = whatsappUrl();
+});
 
 const siteHeader = document.querySelector('#site-header');
-const surfaceSections = document.querySelectorAll('[data-header-surface]');
-
-if (siteHeader && surfaceSections.length > 0) {
-  const updateHeaderTheme = () => {
-    const probeY = 68;
-    let matchedTheme = 'dark';
-    for (const sec of surfaceSections) {
-      if (sec.hidden) continue;
-      const rect = sec.getBoundingClientRect();
-      if (rect.top <= probeY && rect.bottom > probeY) {
-        matchedTheme = sec.getAttribute('data-header-surface') || 'dark';
-        break;
-      }
-    }
-    if (siteHeader.getAttribute('data-theme') !== matchedTheme) {
-      siteHeader.setAttribute('data-theme', matchedTheme);
-    }
-  };
-
-  window.addEventListener('scroll', updateHeaderTheme, { passive: true });
-  window.addEventListener('resize', updateHeaderTheme, { passive: true });
-  updateHeaderTheme();
-}
-
 const menuToggle = document.querySelector('#menu-toggle');
 const mainNav = document.querySelector('#main-nav');
 
@@ -253,314 +224,164 @@ if (siteHeader && menuToggle && mainNav) {
 }
 
 // ============================================================================
-// 2. Quick-View Specimen Sheet (<dialog> with Velocity Swipe Dismissal)
+// 2. Boot App with Loaded Specimens (NocoDB or Demo Fallback)
 // ============================================================================
 
-const dialog = document.querySelector('#specimen-dialog');
-const dialogBody = document.querySelector('#dialog-body');
-const dialogCode = document.querySelector('#dialog-code');
-const dialogStatusWrap = document.querySelector('#dialog-status-wrap');
-const dialogCloseBtn = document.querySelector('#dialog-close');
-let lastFocusedTrigger = null;
-
-function openQuickView(specimen, triggerEl = null) {
-  if (!dialog || !dialogBody) return;
-  lastFocusedTrigger = triggerEl || document.activeElement;
-
-  dialogCode.textContent = specimen.code;
-  dialogStatusWrap.innerHTML = statusPillHtml(specimen.status, 'light');
-
-  const ctaLabel = specimen.status === 'Disponible' ? 'Apartar o comprar por WhatsApp' : 'Preguntar por proyectos similares';
-
-  dialogBody.innerHTML = `
-    <div class="dialog-stage" id="dialog-stage" data-light="basking" style="${postureStyle(specimen)}">
-      <img class="plinth-bg" src="/assets/coco-chip-stage.webp" alt="" width="1376" height="768">
-      <div class="coco-bed-vignette" aria-hidden="true"></div>
-      <div class="basking-cone" aria-hidden="true"></div>
-      <div class="terrarium-hud">
-        <div class="hud-readings tabular">
-          <span class="hud-item"><span class="hud-dot-warm" aria-hidden="true"></span><span>Python regius</span></span>
-          <span class="hud-item"><span>${locusLabel(specimen)}</span></span>
-        </div>
-        <div class="hud-controls-top">
-          <button type="button" class="light-toggle-btn" id="dialog-light-btn" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"/>
-              <path stroke-linecap="round" d="M12 3v2m0 14v2M3 12h2m14 0h2m-2.9-6.1-1.4 1.4M7.3 16.7l-1.4 1.4m0-12.2 1.4 1.4m9.4 9.4 1.4 1.4"/>
-            </svg>
-            <span id="dialog-light-text">Luz 2900K</span>
-          </button>
-        </div>
-      </div>
-      <div class="plinth-shadow" aria-hidden="true"></div>
-      <img class="plinth-cutout" src="${cutoutPath(specimen)}" alt="Pitón bola ${specimen.morph}" width="${specimen.width}" height="${specimen.height}">
-    </div>
-
-    <div>
-      <h2 class="section-title" id="dialog-morph-title" style="font-size: 1.65rem; margin-bottom: 6px">${specimen.morph}</h2>
-      <p class="section-desc" style="font-size: 0.9375rem">Python regius · Reproducción selectiva EGC Pythons</p>
-    </div>
-
-    <dl class="dialog-specs-table" style="margin: 0">
-      <div class="spec-cell">
-        <dt>Sexo y notación</dt>
-        <dd class="tabular">${specimen.ratio} ${specimen.sex}</dd>
-      </div>
-      <div class="spec-cell">
-        <dt>Etapa y peso ref.</dt>
-        <dd class="tabular">${specimen.stage} · ${specimen.weightRef}</dd>
-      </div>
-      <div class="spec-cell">
-        <dt>Alimentación habitual</dt>
-        <dd>${specimen.feedingRef}</dd>
-      </div>
-      <div class="spec-cell">
-        <dt>Valor demostrativo</dt>
-        <dd class="tabular" style="font-family: var(--font-mono); color: var(--husk-accent)">${formatPrice(specimen.price)}</dd>
-      </div>
-    </dl>
-
-    <div>
-      <h3 style="margin: 0 0 10px; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600">Composición genética</h3>
-      <div class="gene-breakdown-list">
-        ${specimen.genes.map((g) => `
-          <div class="gene-breakdown-item">
-            <div>
-              <div class="gene-breakdown-name">${g.name}</div>
-              <div style="font-size: 0.8125rem; color: var(--light-ink-secondary); margin-top: 2px">${g.detail}</div>
-            </div>
-            <span class="gene-breakdown-type">${g.role}</span>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid var(--light-line)">
-      <a class="btn btn-primary-light" style="flex: 1" href="${whatsappUrl(specimen)}" target="_blank" rel="noopener noreferrer">${ctaLabel}</a>
-      <a class="btn btn-secondary-light" href="/ejemplares/?codigo=${specimen.code}">Ficha completa</a>
-    </div>
-  `;
-
-  const dlgLightBtn = dialogBody.querySelector('#dialog-light-btn');
-  const dlgStage = dialogBody.querySelector('#dialog-stage');
-  const dlgLightText = dialogBody.querySelector('#dialog-light-text');
-  if (dlgLightBtn && dlgStage) {
-    dlgLightBtn.addEventListener('click', () => {
-      const isStudio = dlgStage.getAttribute('data-light') === 'studio';
-      const nextMode = isStudio ? 'basking' : 'studio';
-      dlgStage.setAttribute('data-light', nextMode);
-      dlgLightBtn.setAttribute('aria-pressed', String(!isStudio));
-      dlgLightText.textContent = nextMode === 'studio' ? 'Estudio 5200K' : 'Luz 2900K';
-    });
-  }
-
-  if (!dialog.open) {
-    dialog.showModal();
-  }
-}
-
-function closeQuickView() {
-  if (!dialog || !dialog.open) return;
-  dialog.close();
-  if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
-    lastFocusedTrigger.focus();
-  }
-}
-
-if (dialog) {
-  dialogCloseBtn?.addEventListener('click', closeQuickView);
-
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) closeQuickView();
-  });
-
-  dialog.addEventListener('close', () => {
-    dialog.style.transform = '';
-  });
-
-  // Touch drag-to-dismiss with Emil Kowalski velocity threshold (velocity > 0.11)
-  let dragStart = null;
-  dialog.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'touch' || !e.isPrimary) return;
-    const shell = document.querySelector('#dialog-shell');
-    if (shell && shell.scrollTop > 4) return;
-    dragStart = { x: e.clientX, y: e.clientY, t: performance.now() };
-  });
-
-  dialog.addEventListener('pointerup', (e) => {
-    if (!dragStart || !e.isPrimary) return;
-    const dx = e.clientX - dragStart.x;
-    const dy = e.clientY - dragStart.y;
-    const dt = Math.max(1, performance.now() - dragStart.t);
-    dragStart = null;
-    const isMobileSheet = window.innerWidth <= 680;
-    const dist = isMobileSheet ? dy : dx;
-    const velocity = dist / dt;
-    if (dist > 72 || (dist > 20 && velocity > 0.11)) {
-      closeQuickView();
-    }
-  });
-}
+const specimens = await loadSpecimens();
 
 // ============================================================================
-// 3. Interactive Coco-Chip Hero Carousel (GSAP + Parallax + Observer Drag)
+// 3. Moshe-Style Full-Viewport 3-Slot Hero Carousel over Coco Chip
 // ============================================================================
 
-const carouselRoot = document.querySelector('#coco-carousel');
+const heroStage = document.querySelector('#inicio');
 
-if (carouselRoot) {
-  const viewport = document.querySelector('#terrarium-viewport');
-  const stageSlidesWrap = document.querySelector('#stage-slides');
-  const cocoBedLayer = document.querySelector('#coco-bed-layer');
-  const fgChips = document.querySelector('#coco-fg-chips');
-  const baskingCone = document.querySelector('#basking-cone');
-  const dock = document.querySelector('#coco-dock');
+if (heroStage && specimens.length > 0) {
+  const centerStageBox = document.querySelector('#center-stage-box');
+  const centerShowcase = document.querySelector('#hero-center-showcase');
+  const cocoPan = document.querySelector('#hero-coco-pan');
+  const spotlight = document.querySelector('#hero-spotlight');
+  const watermarkText = document.querySelector('#hero-watermark-text');
 
-  const activeCode = document.querySelector('#active-code');
-  const activeSexStage = document.querySelector('#active-sex-stage');
-  const activeStatus = document.querySelector('#active-status');
-  const activeMorph = document.querySelector('#active-morph');
-  const activeGenes = document.querySelector('#active-genes');
-  const activePrice = document.querySelector('#active-price');
-  const activeQuickviewBtn = document.querySelector('#active-quickview');
-  const activeWhatsappLink = document.querySelector('#active-whatsapp');
+  const heroCode = document.querySelector('#hero-code');
+  const heroStatus = document.querySelector('#hero-status');
+  const heroMorph = document.querySelector('#hero-morph');
+  const heroMeta = document.querySelector('#hero-meta');
+  const heroPrice = document.querySelector('#hero-price');
+  const heroFichaLink = document.querySelector('#hero-ficha-link');
+  const heroWaLink = document.querySelector('#hero-wa-link');
 
-  const hudLoci = document.querySelector('#hud-loci');
-  const hudCounter = document.querySelector('#hud-counter');
-  const lightToggleBtn = document.querySelector('#stage-light-toggle');
-  const lightToggleLabel = document.querySelector('#stage-light-label');
+  const prevPreviewBtn = document.querySelector('#hero-prev-preview');
+  const prevPreviewImg = document.querySelector('#prev-preview-img');
+  const prevPreviewCode = document.querySelector('#prev-preview-code');
+  const nextPreviewBtn = document.querySelector('#hero-next-preview');
+  const nextPreviewImg = document.querySelector('#next-preview-img');
+  const nextPreviewCode = document.querySelector('#next-preview-code');
 
-  // Append slides 1..5 so all 6 cutouts remain mounted & pre-decoded (no src swap flicker)
+  const stepperNumbers = document.querySelector('#hero-stepper-numbers');
+  const lightToggleBtn = document.querySelector('#hero-light-toggle');
+  const lightLabel = document.querySelector('#hero-light-label');
+
+  // Mount slides 1..N-1 in place (zero src-swap flash)
   specimens.slice(1).forEach((spec, idx) => {
     const realIndex = idx + 1;
     const fig = document.createElement('figure');
-    fig.className = 'stage-slide';
+    fig.className = 'center-slide';
     fig.dataset.index = String(realIndex);
     fig.setAttribute('style', postureStyle(spec));
     fig.innerHTML = `
-      <div class="specimen-ground-shadow" aria-hidden="true"></div>
-      <img src="${cutoutPath(spec)}" alt="Pitón bola ${spec.morph}" width="${spec.width}" height="${spec.height}" decoding="async">
+      <div class="contact-shadow" aria-hidden="true"></div>
+      <img src="${spec.image}" alt="Pitón bola ${spec.morph}" width="${spec.width}" height="${spec.height}" decoding="async">
     `;
-    stageSlidesWrap.appendChild(fig);
+    centerStageBox.appendChild(fig);
   });
 
-  const slideEls = Array.from(stageSlidesWrap.querySelectorAll('.stage-slide'));
+  const slideEls = Array.from(centerStageBox.querySelectorAll('.center-slide'));
 
-  // Build 6-slot Coco-Chip Dock
-  const dockButtons = specimens.map((spec, idx) => {
+  // Build numbered stepper (01..06)
+  const stepBtns = specimens.map((spec, idx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'dock-item';
+    btn.className = 'step-num';
     btn.setAttribute('role', 'tab');
     btn.setAttribute('aria-selected', String(idx === 0));
-    btn.setAttribute('aria-label', `${spec.code}: ${spec.morph}`);
-    btn.innerHTML = `
-      <span class="dock-thumb">
-        <img src="${cutoutPath(spec)}" alt="" width="80" height="56" loading="lazy">
-      </span>
-      <span class="dock-code">${spec.code.replace('EGC-', '')}</span>
-    `;
+    btn.setAttribute('aria-label', `Ver ${spec.code}: ${spec.morph}`);
+    btn.textContent = String(idx + 1).padStart(2, '0');
     btn.addEventListener('click', (e) => {
-      const source = e.detail === 0 ? 'keyboard' : 'pointer';
-      goToSlide(idx, source);
+      goTo(idx, e.detail === 0 ? 'keyboard' : 'pointer');
     });
     return btn;
   });
-  dock.append(...dockButtons);
+  stepperNumbers.append(...stepBtns);
 
-  let currentIndex = 0;
+  let activeIndex = 0;
 
-  function renderActiveReadout(specimen, animate = false) {
-    activeCode.textContent = specimen.code;
-    activeSexStage.textContent = `${specimen.ratio} ${specimen.sex} · ${specimen.stage}`;
-    activeStatus.className = `status-pill status-${specimen.status.toLowerCase()}-dark`;
-    activeStatus.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span>${specimen.status}</span>`;
-    activeMorph.textContent = specimen.morph;
-    activePrice.textContent = formatPrice(specimen.price);
-    activeWhatsappLink.href = whatsappUrl(specimen);
-    activeWhatsappLink.textContent = specimen.status === 'Disponible' ? 'Consultar ejemplar' : 'Proyectos similares';
+  function updateSidePreviews(index) {
+    const prevIdx = (index - 1 + specimens.length) % specimens.length;
+    const nextIdx = (index + 1) % specimens.length;
+    const prevSpec = specimens[prevIdx];
+    const nextSpec = specimens[nextIdx];
 
-    activeGenes.innerHTML = specimen.genes.map((g) => `
-      <span class="gene-chip" data-inheritance="${g.inheritance}">
-        <span>${g.name}</span>
-        <span class="gene-role">${g.role}</span>
-      </span>
-    `).join('');
+    if (prevPreviewImg && prevPreviewCode && prevPreviewBtn) {
+      prevPreviewImg.src = prevSpec.image;
+      prevPreviewCode.textContent = prevSpec.code;
+      prevPreviewBtn.setAttribute('aria-label', `Anterior: ${prevSpec.morph}`);
+    }
+    if (nextPreviewImg && nextPreviewCode && nextPreviewBtn) {
+      nextPreviewImg.src = nextSpec.image;
+      nextPreviewCode.textContent = nextSpec.code;
+      nextPreviewBtn.setAttribute('aria-label', `Siguiente: ${nextSpec.morph}`);
+    }
+  }
 
-    if (hudLoci) hudLoci.textContent = locusLabel(specimen);
-    hudCounter.textContent = `${currentIndex + 1} / ${specimens.length}`;
+  function updateReadout(spec, animate = false) {
+    heroCode.textContent = spec.code;
+    heroStatus.className = `status-pill status-${spec.status.toLowerCase()}`;
+    heroStatus.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span>${spec.status}</span>`;
+    heroMorph.textContent = spec.morph;
+    heroMeta.textContent = `Pitón bola (Python regius) · ${spec.ratio} ${spec.sex} · ${spec.stage}`;
+    heroPrice.textContent = formatPrice(spec.price);
+    heroFichaLink.href = `/ejemplares/?codigo=${encodeURIComponent(spec.code)}`;
+    heroWaLink.href = whatsappUrl(spec);
+    heroWaLink.textContent = spec.status === 'Disponible' ? 'Comprar' : 'Consultar';
+    watermarkText.textContent = spec.morph;
+
+    updateSidePreviews(activeIndex);
+
+    stepBtns.forEach((btn, i) => {
+      btn.setAttribute('aria-selected', String(i === activeIndex));
+    });
 
     if (animate && gsap && !prefersReducedMotion.matches) {
-      const chips = activeGenes.querySelectorAll('.gene-chip');
       gsap.fromTo(
-        [activeMorph, activePrice],
+        [heroMorph, heroPrice],
         { y: 6, autoAlpha: 0.35 },
         { y: 0, autoAlpha: 1, duration: 0.24, ease: 'power2.out', overwrite: 'auto' }
-      );
-      gsap.fromTo(
-        chips,
-        { y: 5, autoAlpha: 0 },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.22,
-          ease: 'power2.out',
-          stagger: (i) => i * 0.032,
-          overwrite: 'auto',
-        }
       );
     }
   }
 
-  function substratePanPercent(index) {
-    const progress = index / Math.max(1, specimens.length - 1);
-    return 7 - progress * 14;
+  function bedPanFor(index) {
+    const ratio = index / Math.max(1, specimens.length - 1);
+    return 5 - ratio * 10;
   }
 
-  function goToSlide(targetIndex, source = 'pointer', explicitDir = 0) {
-    const nextIndex = (targetIndex + specimens.length) % specimens.length;
-    if (nextIndex === currentIndex) {
+  function goTo(targetIndex, source = 'pointer', explicitDir = 0) {
+    const nextIdx = (targetIndex + specimens.length) % specimens.length;
+    if (nextIdx === activeIndex) {
       if (gsap && !prefersReducedMotion.matches) {
-        gsap.to(slideEls[currentIndex], { x: 0, duration: 0.22, ease: 'power2.out' });
+        gsap.to(slideEls[activeIndex], { x: 0, duration: 0.2, ease: 'power2.out' });
       }
       return;
     }
 
-    const prevIndex = currentIndex;
-    const dir = explicitDir !== 0 ? explicitDir : (nextIndex > prevIndex ? 1 : -1);
-    currentIndex = nextIndex;
+    const prevIdx = activeIndex;
+    const dir = explicitDir !== 0 ? explicitDir : (nextIdx > prevIdx ? 1 : -1);
+    activeIndex = nextIdx;
 
-    const outgoing = slideEls[prevIndex];
-    const incoming = slideEls[currentIndex];
-    const bedX = substratePanPercent(currentIndex);
+    const outgoing = slideEls[prevIdx];
+    const incoming = slideEls[activeIndex];
+    const panX = bedPanFor(activeIndex);
 
-    dockButtons.forEach((btn, i) => {
-      btn.setAttribute('aria-selected', String(i === currentIndex));
-    });
-
-    // Emil Kowalski rule: never animate keyboard-triggered actions or reduced-motion users
     const instant = source === 'keyboard' || prefersReducedMotion.matches || !gsap;
 
     if (instant) {
-      slideEls.forEach((el, idx) => {
+      slideEls.forEach((el, i) => {
         if (gsap) gsap.killTweensOf(el);
-        el.style.opacity = idx === currentIndex ? '1' : '0';
-        el.style.visibility = idx === currentIndex ? 'visible' : 'hidden';
+        el.style.opacity = i === activeIndex ? '1' : '0';
+        el.style.visibility = i === activeIndex ? 'visible' : 'hidden';
         el.style.transform = 'none';
-        el.style.filter = '';
       });
-      if (cocoBedLayer) cocoBedLayer.style.transform = `translateX(${bedX}%)`;
-      renderActiveReadout(specimens[currentIndex], false);
+      if (cocoPan) cocoPan.style.transform = `translateX(${panX}%)`;
+      updateReadout(specimens[activeIndex], false);
       return;
     }
 
-    // Parallel Cross-Choreography
     gsap.killTweensOf([outgoing, incoming]);
 
     gsap.to(outgoing, {
-      xPercent: -13 * dir,
+      xPercent: -14 * dir,
       x: 0,
-      scale: 0.95,
+      scale: 0.94,
       autoAlpha: 0,
       duration: 0.24,
       ease: 'power2.out',
@@ -570,7 +391,7 @@ if (carouselRoot) {
     gsap.fromTo(
       incoming,
       {
-        xPercent: 15 * dir,
+        xPercent: 16 * dir,
         x: 0,
         scale: 0.95,
         autoAlpha: 0,
@@ -586,460 +407,366 @@ if (carouselRoot) {
       }
     );
 
-    if (cocoBedLayer) {
-      gsap.to(cocoBedLayer, {
-        xPercent: bedX,
+    if (cocoPan) {
+      gsap.to(cocoPan, {
+        xPercent: panX,
         duration: 0.48,
         ease: 'power3.out',
         overwrite: 'auto',
       });
     }
 
-    if (fgChips) {
-      gsap.to(fgChips, {
-        xPercent: bedX * 1.45,
-        duration: 0.52,
-        ease: 'power3.out',
-        overwrite: 'auto',
-      });
-    }
-
-    renderActiveReadout(specimens[currentIndex], true);
+    updateReadout(specimens[activeIndex], true);
   }
 
-  renderActiveReadout(specimens[0], false);
-  if (gsap && cocoBedLayer && !prefersReducedMotion.matches) {
-    gsap.set(cocoBedLayer, { xPercent: substratePanPercent(0) });
+  updateReadout(specimens[0], false);
+  if (gsap && cocoPan && !prefersReducedMotion.matches) {
+    gsap.set(cocoPan, { xPercent: bedPanFor(0) });
   }
 
-  document.querySelector('#carousel-prev')?.addEventListener('click', (e) => {
-    goToSlide(currentIndex - 1, e.detail === 0 ? 'keyboard' : 'pointer', -1);
+  document.querySelector('#hero-prev-btn')?.addEventListener('click', (e) => {
+    goTo(activeIndex - 1, e.detail === 0 ? 'keyboard' : 'pointer', -1);
   });
 
-  document.querySelector('#carousel-next')?.addEventListener('click', (e) => {
-    goToSlide(currentIndex + 1, e.detail === 0 ? 'keyboard' : 'pointer', 1);
+  document.querySelector('#hero-next-btn')?.addEventListener('click', (e) => {
+    goTo(activeIndex + 1, e.detail === 0 ? 'keyboard' : 'pointer', 1);
   });
 
-  activeQuickviewBtn?.addEventListener('click', (e) => {
-    openQuickView(specimens[currentIndex], e.currentTarget);
+  prevPreviewBtn?.addEventListener('click', (e) => {
+    goTo(activeIndex - 1, e.detail === 0 ? 'keyboard' : 'pointer', -1);
+  });
+
+  nextPreviewBtn?.addEventListener('click', (e) => {
+    goTo(activeIndex + 1, e.detail === 0 ? 'keyboard' : 'pointer', 1);
   });
 
   lightToggleBtn?.addEventListener('click', () => {
-    const isStudio = viewport.getAttribute('data-light') === 'studio';
+    const isStudio = heroStage.getAttribute('data-light') === 'studio';
     const next = isStudio ? 'basking' : 'studio';
-    viewport.setAttribute('data-light', next);
+    heroStage.setAttribute('data-light', next);
     lightToggleBtn.setAttribute('aria-pressed', String(!isStudio));
-    lightToggleLabel.textContent = next === 'studio' ? 'Estudio 5200K' : 'Luz 2900K';
+    lightLabel.textContent = next === 'studio' ? '5200K' : '2900K';
   });
 
-  carouselRoot.addEventListener('keydown', (event) => {
+  heroStage.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      goToSlide(currentIndex - 1, 'keyboard', -1);
+      goTo(activeIndex - 1, 'keyboard', -1);
     } else if (event.key === 'ArrowRight') {
       event.preventDefault();
-      goToSlide(currentIndex + 1, 'keyboard', 1);
+      goTo(activeIndex + 1, 'keyboard', 1);
     }
   });
 
-  if (gsap && Observer && viewport) {
-    let dragDeltaX = 0;
-    let dragStartTime = 0;
+  // Pointer & touch drag on the center showcase
+  if (gsap && Observer && centerShowcase) {
+    let dragX = 0;
+    let dragT0 = 0;
 
     Observer.create({
-      target: viewport,
+      target: centerShowcase,
       type: 'pointer,touch',
       axis: 'x',
       lockAxis: true,
       dragMinimum: 6,
-      onPress: (self) => {
-        if (self.event.target.closest('button')) return;
-        dragDeltaX = 0;
-        dragStartTime = performance.now();
+      onPress: () => {
+        dragX = 0;
+        dragT0 = performance.now();
       },
       onDrag: (self) => {
-        if (self.event.target.closest('button')) return;
-        dragDeltaX += self.deltaX;
+        dragX += self.deltaX;
         if (prefersReducedMotion.matches) return;
-        const damped = Math.max(-90, Math.min(90, dragDeltaX * 0.42));
-        gsap.set(slideEls[currentIndex], { x: damped });
+        const clamped = Math.max(-96, Math.min(96, dragX * 0.44));
+        gsap.set(slideEls[activeIndex], { x: clamped });
       },
       onRelease: () => {
-        if (Math.abs(dragDeltaX) < 4) return;
-        const elapsed = Math.max(1, performance.now() - dragStartTime);
-        const velocity = Math.abs(dragDeltaX) / elapsed;
-        if (Math.abs(dragDeltaX) > 46 || velocity > 0.12) {
-          const dir = dragDeltaX < 0 ? 1 : -1;
-          goToSlide(currentIndex + dir, 'pointer', dir);
+        if (Math.abs(dragX) < 4) return;
+        const dt = Math.max(1, performance.now() - dragT0);
+        const velocity = Math.abs(dragX) / dt;
+        if (Math.abs(dragX) > 46 || velocity > 0.12) {
+          const dir = dragX < 0 ? 1 : -1;
+          goTo(activeIndex + dir, 'pointer', dir);
         } else if (!prefersReducedMotion.matches) {
-          gsap.to(slideEls[currentIndex], { x: 0, duration: 0.22, ease: 'power2.out' });
+          gsap.to(slideEls[activeIndex], { x: 0, duration: 0.22, ease: 'power2.out' });
         }
-        dragDeltaX = 0;
+        dragX = 0;
       },
     });
   }
 
-  if (gsap && baskingCone && viewport && canHoverFine.matches && !prefersReducedMotion.matches) {
-    const xTo = gsap.quickTo(baskingCone, 'x', { duration: 0.55, ease: 'power2.out' });
-    const yTo = gsap.quickTo(baskingCone, 'y', { duration: 0.55, ease: 'power2.out' });
-
-    viewport.addEventListener('pointermove', (e) => {
-      const rect = viewport.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.65;
-      const ny = (e.clientY - rect.top) / rect.height - 0.35;
-      xTo(nx * 72);
-      yTo(ny * 54);
+  // Subtle overhead basking light tracking on desktop
+  if (gsap && spotlight && canHoverFine.matches && !prefersReducedMotion.matches) {
+    const xTo = gsap.quickTo(spotlight, 'x', { duration: 0.6, ease: 'power2.out' });
+    heroStage.addEventListener('pointermove', (e) => {
+      const nx = e.clientX / window.innerWidth - 0.5;
+      xTo(nx * 110);
     });
-
-    viewport.addEventListener('pointerleave', () => {
-      xTo(0);
-      yTo(0);
-    });
+    heroStage.addEventListener('pointerleave', () => xTo(0));
   }
 }
 
 // ============================================================================
-// 4. Editorial Catalog with GSAP Flip Layout Choreography
+// 4. Simple NocoDB-Ready Catalog Grid with GSAP Flip
 // ============================================================================
 
-const specimenGrid = document.querySelector('#specimen-grid');
+const grid = document.querySelector('#specimen-grid');
 
-if (specimenGrid) {
-  const searchInput = document.querySelector('#filter-search');
+if (grid) {
+  const searchInput = document.querySelector('#search-input');
   const searchClear = document.querySelector('#search-clear');
-  const catalogCount = document.querySelector('#catalog-count');
-  const resetFiltersBtn = document.querySelector('#reset-filters');
-  const emptyCatalog = document.querySelector('#empty-catalog');
-  const emptyResetBtn = document.querySelector('#empty-reset-btn');
-  const sexGroup = document.querySelector('[data-filter-group="sex"]');
-  const statusGroup = document.querySelector('[data-filter-group="status"]');
-  const genePillsWrap = document.querySelector('#gene-filter-pills');
+  const sexGroup = document.querySelector('[data-filter="sex"]');
+  const stageGroup = document.querySelector('[data-filter="stage"]');
+  const sortSelect = document.querySelector('#sort-select');
+  const onlyAvailToggle = document.querySelector('#only-available');
+  const shownCount = document.querySelector('#shown-count');
+  const resetBtn = document.querySelector('#reset-filters');
+  const emptyState = document.querySelector('#empty-state');
+  const emptyReset = document.querySelector('#empty-reset');
+  const availTotalEl = document.querySelector('#avail-total');
+  const allTotalEl = document.querySelector('#all-total');
 
-  const filterState = {
+  const availableCount = specimens.filter((s) => s.status === 'Disponible').length;
+  if (availTotalEl) availTotalEl.textContent = `${availableCount} ${availableCount === 1 ? 'disponible' : 'disponibles'}`;
+  if (allTotalEl) allTotalEl.textContent = `${specimens.length} en registro`;
+
+  const state = {
     query: '',
     sex: '',
-    status: '',
-    gene: '',
+    stage: '',
+    sort: 'recent',
+    onlyAvailable: false,
   };
 
-  specimenGrid.innerHTML = specimens.map((spec) => `
-    <article class="specimen-card" data-code="${spec.code}">
-      <a class="card-plinth" href="/ejemplares/?codigo=${spec.code}" style="${postureStyle(spec)}" aria-label="Abrir ficha de ${spec.morph}">
-        <img class="plinth-bg" src="/assets/coco-chip-carpet.webp" alt="" width="960" height="717" loading="lazy">
-        <div class="plinth-scrim" aria-hidden="true"></div>
-        <div class="plinth-badges">
-          ${statusPillHtml(spec.status, 'dark')}
-          <span class="sex-chip tabular">${spec.ratio} ${spec.sex}</span>
+  // Mount cards once so GSAP Flip can animate layout & sorting smoothly
+  const cardByCode = new Map();
+  specimens.forEach((spec) => {
+    const article = document.createElement('article');
+    article.className = 'specimen-card';
+    article.dataset.code = spec.code;
+    const waLabel = spec.status === 'Disponible' ? 'Comprar por WhatsApp' : 'Consultar por WhatsApp';
+    article.innerHTML = `
+      <a class="card-studio-box" href="/ejemplares/?codigo=${encodeURIComponent(spec.code)}" style="${postureStyle(spec)}" aria-label="Ver ficha de ${spec.morph}">
+        <img class="card-studio-bg" src="/assets/coco-chip-carpet.webp" alt="" width="960" height="717" loading="lazy">
+        <div class="card-studio-scrim" aria-hidden="true"></div>
+        <div class="card-top-overlay">
+          <span class="card-id-tag tabular">${spec.code}</span>
+          ${statusPillHtml(spec.status)}
         </div>
-        <div class="plinth-shadow" aria-hidden="true"></div>
-        <img class="plinth-cutout" src="${cutoutPath(spec)}" alt="Pitón bola ${spec.morph}" width="${spec.width}" height="${spec.height}" loading="lazy">
+        <div class="contact-shadow" aria-hidden="true"></div>
+        <img class="card-cutout" src="${spec.image}" alt="Pitón bola ${spec.morph}" width="${spec.width}" height="${spec.height}" loading="lazy">
+        <span class="card-logo-seal" aria-hidden="true">
+          <img src="/assets/egc-logo.webp" alt="" width="40" height="40" loading="lazy">
+        </span>
       </a>
 
-      <div class="card-content">
-        <div class="card-meta-line">
-          <span class="card-code tabular">${spec.code}</span>
-          <span class="tabular">${spec.stage} · ${spec.weightRef}</span>
-        </div>
-
-        <h3 class="card-title">
-          <a href="/ejemplares/?codigo=${spec.code}">${spec.morph}</a>
-        </h3>
-
-        <div class="card-genes">
-          ${spec.genes.map((g) => `<span class="card-gene-tag" data-inheritance="${g.inheritance}">${g.name}</span>`).join('')}
-        </div>
-
-        <div class="card-footer">
-          <strong class="card-price tabular">${formatPrice(spec.price)}</strong>
-          <div class="card-actions">
-            <button type="button" class="card-btn js-quickview" data-code="${spec.code}">Vista rápida</button>
-            <a class="card-btn card-btn-fill" href="/ejemplares/?codigo=${spec.code}">Ficha</a>
-          </div>
-        </div>
+      <div class="card-title-row">
+        <h2 class="card-morph"><a href="/ejemplares/?codigo=${encodeURIComponent(spec.code)}">${spec.morph}</a></h2>
+        <strong class="card-price tabular">${formatPrice(spec.price)}</strong>
       </div>
-    </article>
-  `).join('');
 
-  const cardMap = new Map();
-  specimenGrid.querySelectorAll('.specimen-card').forEach((el) => {
-    cardMap.set(el.dataset.code, el);
+      <p class="card-meta-line">Python regius · ${spec.ratio} ${spec.sex} · ${spec.stage}</p>
+
+      <div class="card-actions">
+        <a class="btn btn-sm btn-outline" href="/ejemplares/?codigo=${encodeURIComponent(spec.code)}">Ver ficha</a>
+        <a class="btn btn-sm btn-primary" href="${whatsappUrl(spec)}" target="_blank" rel="noopener noreferrer">${waLabel}</a>
+      </div>
+    `;
+    cardByCode.set(spec.code, article);
+    grid.appendChild(article);
   });
 
-  specimenGrid.addEventListener('click', (e) => {
-    const qvBtn = e.target.closest('.js-quickview');
-    if (!qvBtn) return;
-    const spec = specimens.find((s) => s.code === qvBtn.dataset.code);
-    if (spec) openQuickView(spec, qvBtn);
-  });
-
-  function applyFilters(withFlip = true) {
-    const q = filterState.query.trim().toLocaleLowerCase('es-MX');
-    const hasActiveFilter = Boolean(q || filterState.sex || filterState.status || filterState.gene);
+  function applyCatalog(withFlip = true) {
+    const q = state.query.trim().toLocaleLowerCase('es-MX');
+    const hasFilters = Boolean(q || state.sex || state.stage || state.onlyAvailable || state.sort !== 'recent');
 
     if (searchClear) searchClear.hidden = !q;
-    if (resetFiltersBtn) resetFiltersBtn.hidden = !hasActiveFilter;
+    if (resetBtn) resetBtn.hidden = !hasFilters;
 
-    const allCards = Array.from(cardMap.values());
+    const allCards = Array.from(cardByCode.values());
     const canFlip = Boolean(withFlip && gsap && Flip && !prefersReducedMotion.matches);
     const flipState = canFlip ? Flip.getState(allCards) : null;
 
-    let visibleCount = 0;
-
-    specimens.forEach((spec) => {
-      const cardEl = cardMap.get(spec.code);
-      if (!cardEl) return;
-
-      const haystack = `${spec.morph} ${spec.code} ${spec.genes.map((g) => g.name).join(' ')}`.toLocaleLowerCase('es-MX');
-      const matchesQuery = !q || haystack.includes(q);
-      const matchesSex = !filterState.sex || spec.sex === filterState.sex;
-      const matchesStatus = !filterState.status || spec.status === filterState.status;
-      const matchesGene = !filterState.gene || spec.geneTags.includes(filterState.gene);
-
-      const isVisible = matchesQuery && matchesSex && matchesStatus && matchesGene;
-      cardEl.hidden = !isVisible;
-      if (isVisible) visibleCount += 1;
+    const sorted = [...specimens].sort((a, b) => {
+      if (state.sort === 'price-asc') return a.price - b.price;
+      if (state.sort === 'price-desc') return b.price - a.price;
+      return a.order - b.order;
     });
 
-    catalogCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'ejemplar' : 'ejemplares'}`;
-    emptyCatalog.hidden = visibleCount > 0;
-    specimenGrid.hidden = visibleCount === 0;
+    let visibleCount = 0;
+
+    sorted.forEach((spec) => {
+      const el = cardByCode.get(spec.code);
+      if (!el) return;
+      grid.appendChild(el);
+
+      const matchesQ = !q || `${spec.morph} ${spec.code}`.toLocaleLowerCase('es-MX').includes(q);
+      const matchesSex = !state.sex || spec.sex === state.sex;
+      const matchesStage = !state.stage || spec.stage === state.stage;
+      const matchesAvail = !state.onlyAvailable || spec.status === 'Disponible';
+
+      const visible = matchesQ && matchesSex && matchesStage && matchesAvail;
+      el.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+
+    shownCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'ejemplar mostrado' : 'ejemplares mostrados'}`;
+    emptyState.hidden = visibleCount > 0;
+    grid.hidden = visibleCount === 0;
 
     if (flipState && visibleCount > 0) {
       Flip.from(flipState, {
-        duration: 0.36,
+        duration: 0.34,
         ease: 'power3.out',
         scale: true,
         absoluteOnLeave: true,
-        onEnter: (elements) => gsap.fromTo(
-          elements,
-          { autoAlpha: 0, scale: 0.95 },
-          { autoAlpha: 1, scale: 1, duration: 0.26, ease: 'power2.out' }
-        ),
-        onLeave: (elements) => gsap.to(elements, {
-          autoAlpha: 0,
-          scale: 0.95,
-          duration: 0.18,
-          ease: 'power2.out',
-        }),
+        onEnter: (els) => gsap.fromTo(els, { autoAlpha: 0, scale: 0.96 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'power2.out' }),
+        onLeave: (els) => gsap.to(els, { autoAlpha: 0, scale: 0.96, duration: 0.16, ease: 'power2.out' }),
       });
     }
-
-    if (ScrollTrigger) ScrollTrigger.refresh();
   }
 
   searchInput?.addEventListener('input', () => {
-    filterState.query = searchInput.value;
-    applyFilters(false);
+    state.query = searchInput.value;
+    applyCatalog(false);
   });
 
   searchClear?.addEventListener('click', () => {
     searchInput.value = '';
-    filterState.query = '';
-    applyFilters(true);
+    state.query = '';
+    applyCatalog(true);
     searchInput.focus();
   });
 
-  function bindSegmentedGroup(container, key) {
-    if (!container) return;
-    container.addEventListener('click', (e) => {
+  function bindSeg(groupEl, key) {
+    groupEl?.addEventListener('click', (e) => {
       const btn = e.target.closest('.seg-btn');
       if (!btn) return;
-      filterState[key] = btn.dataset.value || '';
-      container.querySelectorAll('.seg-btn').forEach((b) => {
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-      applyFilters(true);
+      state[key] = btn.dataset.val || '';
+      groupEl.querySelectorAll('.seg-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      applyCatalog(true);
     });
   }
 
-  bindSegmentedGroup(sexGroup, 'sex');
-  bindSegmentedGroup(statusGroup, 'status');
+  bindSeg(sexGroup, 'sex');
+  bindSeg(stageGroup, 'stage');
 
-  genePillsWrap?.addEventListener('click', (e) => {
-    const btn = e.target.closest('.gene-filter-btn');
-    if (!btn) return;
-    const clickedGene = btn.dataset.gene || '';
-    filterState.gene = filterState.gene === clickedGene && clickedGene !== '' ? '' : clickedGene;
-    genePillsWrap.querySelectorAll('.gene-filter-btn').forEach((b) => {
-      b.setAttribute('aria-pressed', String((b.dataset.gene || '') === filterState.gene));
-    });
-    applyFilters(true);
+  sortSelect?.addEventListener('change', () => {
+    state.sort = sortSelect.value;
+    applyCatalog(true);
   });
 
-  function resetAllFilters() {
-    filterState.query = '';
-    filterState.sex = '';
-    filterState.status = '';
-    filterState.gene = '';
+  onlyAvailToggle?.addEventListener('change', () => {
+    state.onlyAvailable = onlyAvailToggle.checked;
+    applyCatalog(true);
+  });
+
+  function resetAll() {
+    state.query = '';
+    state.sex = '';
+    state.stage = '';
+    state.sort = 'recent';
+    state.onlyAvailable = false;
     if (searchInput) searchInput.value = '';
-
-    sexGroup?.querySelectorAll('.seg-btn').forEach((b, idx) => b.setAttribute('aria-pressed', String(idx === 0)));
-    statusGroup?.querySelectorAll('.seg-btn').forEach((b, idx) => b.setAttribute('aria-pressed', String(idx === 0)));
-    genePillsWrap?.querySelectorAll('.gene-filter-btn').forEach((b, idx) => b.setAttribute('aria-pressed', String(idx === 0)));
-
-    applyFilters(true);
+    if (sortSelect) sortSelect.value = 'recent';
+    if (onlyAvailToggle) onlyAvailToggle.checked = false;
+    sexGroup?.querySelectorAll('.seg-btn').forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0)));
+    stageGroup?.querySelectorAll('.seg-btn').forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0)));
+    applyCatalog(true);
   }
 
-  resetFiltersBtn?.addEventListener('click', resetAllFilters);
-  emptyResetBtn?.addEventListener('click', resetAllFilters);
+  resetBtn?.addEventListener('click', resetAll);
+  emptyReset?.addEventListener('click', resetAll);
 }
 
 // ============================================================================
-// 5. Individual Shareable Specimen Page (/ejemplares/?codigo=EGC-00X)
+// 5. Individual Specimen Page (/ejemplares/?codigo=EGC-00X)
 // ============================================================================
 
-const fichaHeroContent = document.querySelector('#ficha-hero-content');
-const fichaDetailsSection = document.querySelector('#ficha-details-section');
-const fichaDetailsContent = document.querySelector('#ficha-details-content');
+const fichaRoot = document.querySelector('#ficha-root');
 
-if (fichaHeroContent) {
+if (fichaRoot) {
   const codeParam = new URLSearchParams(window.location.search).get('codigo');
-  const index = specimens.findIndex((s) => s.code.toUpperCase() === (codeParam || '').toUpperCase());
-  const specimen = index >= 0 ? specimens[index] : null;
+  const idx = specimens.findIndex((s) => s.code.toUpperCase() === (codeParam || '').toUpperCase());
+  const spec = idx >= 0 ? specimens[idx] : null;
 
-  if (!specimen) {
-    fichaHeroContent.innerHTML = `
-      <div style="max-width: 52ch; padding-block: 32px">
-        <h1 class="ficha-title" style="margin-bottom: 12px">Ejemplar no localizado</h1>
-        <p class="hero-lead" style="margin-bottom: 24px">El código solicitado no coincide con ninguno de los seis ejemplares de esta colección demostrativa.</p>
-        <a class="btn btn-primary-dark" href="/#catalogo">Explorar colección completa</a>
+  if (!spec) {
+    fichaRoot.innerHTML = `
+      <div class="empty-state">
+        <h1 style="margin:0; font-family: var(--font-display)">Ejemplar no encontrado</h1>
+        <p>Consulta el catálogo para elegir uno de los ejemplares registrados.</p>
+        <a class="btn btn-sm btn-primary" href="/#catalogo">Volver al catálogo</a>
       </div>
     `;
   } else {
-    document.title = `${specimen.morph} (${specimen.code}) | EGC Pythons`;
+    document.title = `${spec.morph} (${spec.code}) | EGC Pythons`;
+    const prevSpec = specimens[(idx - 1 + specimens.length) % specimens.length];
+    const nextSpec = specimens[(idx + 1) % specimens.length];
+    const ctaText = spec.status === 'Disponible' ? 'Comprar por WhatsApp' : 'Preguntar por proyectos similares';
 
-    const prevSpec = specimens[(index - 1 + specimens.length) % specimens.length];
-    const nextSpec = specimens[(index + 1) % specimens.length];
-    const ctaText = specimen.status === 'Disponible' ? 'Apartar o comprar por WhatsApp' : 'Preguntar por proyectos en camino';
-
-    fichaHeroContent.innerHTML = `
+    fichaRoot.innerHTML = `
       <div class="ficha-grid">
-        <div class="ficha-stage" id="ficha-stage" data-light="basking" style="${postureStyle(specimen)}">
-          <img class="plinth-bg" src="/assets/coco-chip-stage.webp" alt="" width="1376" height="768" fetchpriority="high">
-          <div class="coco-bed-vignette" aria-hidden="true"></div>
-          <div class="basking-cone" aria-hidden="true"></div>
-          <div class="terrarium-hud">
-            <div class="hud-readings tabular">
-              <span class="hud-item"><span class="hud-dot-warm" aria-hidden="true"></span><span>Python regius</span></span>
-              <span class="hud-item"><span>${locusLabel(specimen)}</span></span>
-            </div>
-            <div class="hud-controls-top">
-              <button type="button" class="light-toggle-btn" id="ficha-light-btn" aria-pressed="false">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                  <circle cx="12" cy="12" r="4"/>
-                  <path stroke-linecap="round" d="M12 3v2m0 14v2M3 12h2m14 0h2m-2.9-6.1-1.4 1.4M7.3 16.7l-1.4 1.4m0-12.2 1.4 1.4m9.4 9.4 1.4 1.4"/>
-                </svg>
-                <span id="ficha-light-label">Luz 2900K</span>
-              </button>
-            </div>
+        <div class="ficha-stage" style="${postureStyle(spec)}">
+          <img class="card-studio-bg" src="/assets/coco-chip-stage.webp" alt="" width="1376" height="768" fetchpriority="high">
+          <div class="card-studio-scrim" aria-hidden="true"></div>
+          <div class="card-top-overlay">
+            <span class="card-id-tag tabular">${spec.code}</span>
+            ${statusPillHtml(spec.status)}
           </div>
-          <div class="plinth-shadow" aria-hidden="true"></div>
-          <img class="plinth-cutout" src="${cutoutPath(specimen)}" alt="Pitón bola ${specimen.morph}" width="${specimen.width}" height="${specimen.height}" fetchpriority="high">
+          <div class="contact-shadow" aria-hidden="true"></div>
+          <img class="card-cutout" src="${spec.image}" alt="Pitón bola ${spec.morph}" width="${spec.width}" height="${spec.height}" fetchpriority="high">
+          <span class="card-logo-seal" aria-hidden="true">
+            <img src="/assets/egc-logo.webp" alt="" width="44" height="44">
+          </span>
         </div>
 
-        <div class="ficha-summary">
-          <div class="specimen-meta-top">
-            <div class="specimen-code-group">
-              <span class="code-badge tabular">${specimen.code}</span>
-              <span class="meta-divider" aria-hidden="true"></span>
-              <span>${specimen.ratio} ${specimen.sex} · ${specimen.stage}</span>
+        <div class="ficha-info">
+          <div class="ficha-top-meta">
+            <span class="ficha-code tabular">${spec.code} · Python regius</span>
+            ${statusPillHtml(spec.status)}
+          </div>
+
+          <h1 class="ficha-title">${spec.morph}</h1>
+
+          <dl class="ficha-specs">
+            <div class="ficha-spec-item">
+              <dt>Sexo</dt>
+              <dd class="tabular">${spec.ratio} ${spec.sex}</dd>
             </div>
-            ${statusPillHtml(specimen.status, 'dark')}
-          </div>
-
-          <h1 class="ficha-title">${specimen.morph}</h1>
-          <p class="hero-lead" style="font-size: 1rem">Ejemplar de Python regius producido mediante reproducción selectiva. Estado, datos de referencia y valor configurados con fines demostrativos para EGC Pythons.</p>
-
-          <div class="genetics-row">
-            ${specimen.genes.map((g) => `
-              <span class="gene-chip" data-inheritance="${g.inheritance}">
-                <span>${g.name}</span>
-                <span class="gene-role">${g.role}</span>
-              </span>
-            `).join('')}
-          </div>
-
-          <div class="ficha-price-row">
-            <div>
-              <span class="price-label" style="display: block">Valor demostrativo</span>
-              <strong class="ficha-price">${formatPrice(specimen.price)}</strong>
+            <div class="ficha-spec-item">
+              <dt>Etapa</dt>
+              <dd>${spec.stage}</dd>
             </div>
-            <span class="price-label tabular">Peso ref. ${specimen.weightRef}</span>
+            <div class="ficha-spec-item">
+              <dt>Disponibilidad</dt>
+              <dd>${spec.status}</dd>
+            </div>
+          </dl>
+
+          <div class="ficha-price-block">
+            <strong class="ficha-price tabular">${formatPrice(spec.price)}</strong>
+            <span class="ficha-note">Valor demostrativo</span>
           </div>
 
-          <div style="display: flex; flex-wrap: wrap; gap: 12px">
-            <a class="btn btn-primary-dark" href="${whatsappUrl(specimen)}" target="_blank" rel="noopener noreferrer">${ctaText}</a>
-            <a class="btn btn-secondary-dark" href="/#catalogo">Explorar otros ejemplares</a>
+          <div class="ficha-actions">
+            <a class="btn btn-primary" href="${whatsappUrl(spec)}" target="_blank" rel="noopener noreferrer">${ctaText}</a>
+            <a class="btn btn-outline" href="/#catalogo">Ver más ejemplares</a>
           </div>
+
+          <p class="ficha-note">Fotografía real de colección de EGC Pythons. Precio y disponibilidad simulados para demostración.</p>
         </div>
       </div>
+
+      <nav class="ficha-adjacent" aria-label="Otros ejemplares">
+        <a class="btn btn-sm btn-outline" href="/ejemplares/?codigo=${encodeURIComponent(prevSpec.code)}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15 6-6 6 6 6"/></svg>
+          <span>${prevSpec.code}: ${prevSpec.morph}</span>
+        </a>
+        <a class="btn btn-sm btn-outline" href="/ejemplares/?codigo=${encodeURIComponent(nextSpec.code)}">
+          <span>${nextSpec.code}: ${nextSpec.morph}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
+        </a>
+      </nav>
     `;
-
-    const fichaStage = document.querySelector('#ficha-stage');
-    const fichaLightBtn = document.querySelector('#ficha-light-btn');
-    const fichaLightLabel = document.querySelector('#ficha-light-label');
-    fichaLightBtn?.addEventListener('click', () => {
-      const isStudio = fichaStage.getAttribute('data-light') === 'studio';
-      const next = isStudio ? 'basking' : 'studio';
-      fichaStage.setAttribute('data-light', next);
-      fichaLightBtn.setAttribute('aria-pressed', String(!isStudio));
-      fichaLightLabel.textContent = next === 'studio' ? 'Estudio 5200K' : 'Luz 2900K';
-    });
-
-    if (fichaDetailsSection && fichaDetailsContent) {
-      fichaDetailsSection.hidden = false;
-      fichaDetailsContent.innerHTML = `
-        <div class="ficha-details-grid">
-          <div class="ficha-panel">
-            <h2>Desglose de herencia genética</h2>
-            <div class="gene-breakdown-list">
-              ${specimen.genes.map((g) => `
-                <div class="gene-breakdown-item">
-                  <div>
-                    <div class="gene-breakdown-name">${g.name}</div>
-                    <div style="font-size: 0.8125rem; color: var(--light-ink-secondary); margin-top: 2px">${g.detail}</div>
-                  </div>
-                  <span class="gene-breakdown-type">${g.role}</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="ficha-panel">
-            <h2>Ficha demostrativa del ejemplar</h2>
-            <dl class="dialog-specs-table" style="margin: 0">
-              <div class="spec-cell">
-                <dt>Especie</dt>
-                <dd>Python regius</dd>
-              </div>
-              <div class="spec-cell">
-                <dt>Sexo y notación</dt>
-                <dd class="tabular">${specimen.ratio} ${specimen.sex}</dd>
-              </div>
-              <div class="spec-cell">
-                <dt>Alimentación habitual</dt>
-                <dd>${specimen.feedingRef}</dd>
-              </div>
-              <div class="spec-cell">
-                <dt>Código de colección</dt>
-                <dd class="tabular" style="font-family: var(--font-mono)">${specimen.code}</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-
-        <nav class="ficha-Adjacent-nav" aria-label="Navegar entre ejemplares">
-          <a class="btn btn-secondary-light" href="/ejemplares/?codigo=${prevSpec.code}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15 6-6 6 6 6"/></svg>
-            <span>${prevSpec.code}: ${prevSpec.morph}</span>
-          </a>
-          <a class="btn btn-secondary-light" href="/ejemplares/?codigo=${nextSpec.code}">
-            <span>${nextSpec.code}: ${nextSpec.morph}</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
-          </a>
-        </nav>
-      `;
-    }
   }
 }

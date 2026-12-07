@@ -1,6 +1,7 @@
 /* ==========================================================================
-   EGC Pythons — Hybrid Editorial Design System ("Coco Chip & Basking Amber")
-   Crafted with Impeccable, Emil Kowalski Design Engineering & Unslop rules
+   EGC Pythons — Full-Stage Coco Chip Showcase & NocoDB-Ready Catalog
+   Structured after mosheballfactory.com with EGC Pythons brand presence,
+   Coco Chip stage aesthetics, EGC logo blue (#0c2175) borders, & GSAP motion
    ========================================================================== */
 
 @font-face {
@@ -63,74 +64,52 @@
   --font-sans: 'Onest', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Dark Habitat Ramp (Toasted Coco Chip & Basking Amber) */
-  --dark-deep: #110c08;
-  --dark-bg: #16100b;
-  --dark-surface: #1f1711;
-  --dark-raised: #2a2018;
-  --dark-line: rgba(245, 237, 226, 0.10);
-  --dark-line-strong: rgba(245, 237, 226, 0.20);
-  --dark-ink: #f5ede2;
-  --dark-ink-secondary: #cbbba8;
-  --dark-ink-muted: #9e8c78;
-  --amber-accent: #e0a346;
-  --amber-accent-hover: #ebb45e;
-  --amber-ink-on-fill: #1a120a;
+  /* Dark Coco-Chip Atelier Ramp */
+  --bg-deep: #0f0b08;
+  --bg: #140f0b;
+  --surface: #1c1510;
+  --raised: #261d16;
+  --line: rgba(244, 236, 224, 0.10);
+  --line-strong: rgba(244, 236, 224, 0.18);
+  --ink: #f5ede2;
+  --ink-secondary: #c7b8a5;
+  --ink-muted: #988774;
 
-  /* Light Editorial Ramp (Dry Coconut Fiber & Warm Sand) */
-  --light-bg: #f3ece1;
-  --light-surface: #faf6f0;
-  --light-recessed: #e7dccb;
-  --light-raised: #efe5d6;
-  --light-line: rgba(31, 23, 17, 0.10);
-  --light-line-strong: rgba(31, 23, 17, 0.20);
-  --light-ink: #1e1610;
-  --light-ink-secondary: #57473a;
-  --light-ink-muted: #736050;
-  --husk-accent: #8a4916;
-  --husk-accent-hover: #703a10;
+  /* Warm Amber Basking Accent */
+  --amber: #e0a346;
+  --amber-hover: #ebb45e;
+  --amber-ink: #171009;
 
-  /* Brand Signature Blue (Sampled directly from EGC Pythons logo: #0c2175) */
+  /* EGC Pythons Logo Blue (#0c2175) — Border-Only Accent for Images & Buttons */
   --egc-blue: #0c2175;
-  --egc-blue-light-edge: rgba(12, 33, 117, 0.34);
-  --egc-blue-light-strong: rgba(12, 33, 117, 0.68);
-  --egc-blue-dark-edge: rgba(66, 99, 219, 0.46);
-  --egc-blue-dark-strong: rgba(94, 128, 240, 0.78);
+  --egc-blue-edge: rgba(66, 99, 219, 0.50);
+  --egc-blue-strong: rgba(94, 128, 240, 0.84);
+  --egc-blue-badge-edge: rgba(12, 33, 117, 0.45);
 
-  /* Semantic Status Colors (Toned to Coco & Moss World) */
-  --status-avail-bg-dark: #1d3326;
-  --status-avail-ink-dark: #c9ead5;
-  --status-avail-bg-light: #dcebe1;
-  --status-avail-ink-light: #1b462d;
-
-  --status-hold-bg-dark: #3b2914;
-  --status-hold-ink-dark: #f5d6a3;
-  --status-hold-bg-light: #f3e2c7;
-  --status-hold-ink-light: #6b3f0f;
-
-  --status-sold-bg-dark: #2a231e;
-  --status-sold-ink-dark: #cabfb3;
-  --status-sold-bg-light: #e6dfd6;
-  --status-sold-ink-light: #4f443b;
+  /* Semantic Status (Muted for Dark Atelier) */
+  --avail-bg: rgba(34, 82, 54, 0.42);
+  --avail-ink: #b9e7cb;
+  --hold-bg: rgba(112, 74, 26, 0.44);
+  --hold-ink: #f3d49f;
+  --sold-bg: rgba(58, 48, 40, 0.58);
+  --sold-ink: #c6bbb0;
 
   /* Emil Kowalski Motion Curves */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* Radii (Nested radius system on 4px grid) */
+  /* Radii */
   --radius-xs: 6px;
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
 
-  /* Layout */
+  --header-h: 76px;
   --container-max: 1320px;
-  --header-h: 64px;
 }
 
-/* Browser Surface Theming (Craft Floor) */
 *,
 *::before,
 *::after {
@@ -142,25 +121,25 @@ html {
   font-size: 16px;
   line-height: 1.5;
   overflow-x: clip;
-  background-color: var(--dark-bg);
-  color: var(--light-ink);
+  background-color: var(--bg-deep);
+  color: var(--ink);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scrollbar-color: #6e5540 var(--dark-deep);
-  caret-color: var(--amber-accent);
+  scrollbar-color: #6b523d var(--bg-deep);
+  caret-color: var(--amber);
 }
 
 body {
   margin: 0;
   overflow-x: clip;
-  background-color: var(--light-bg);
-  color: var(--light-ink);
+  background-color: var(--bg);
+  color: var(--ink);
 }
 
 ::selection {
-  background-color: var(--amber-accent);
-  color: var(--amber-ink-on-fill);
+  background-color: var(--amber);
+  color: var(--amber-ink);
 }
 
 img,
@@ -183,28 +162,12 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid var(--amber-accent);
+  outline: 2px solid var(--amber);
   outline-offset: 3px;
-}
-
-.surface-light :focus-visible {
-  outline-color: var(--husk-accent);
 }
 
 [hidden] {
   display: none !important;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 .wrap {
@@ -217,30 +180,24 @@ select {
 }
 
 section[id] {
-  scroll-margin-top: calc(var(--header-h) + 16px);
+  scroll-margin-top: var(--header-h);
 }
 
 /* ==========================================================================
-   Adaptive Sticky Navigation
+   Fixed Frosted Header (Prominent EGC Logo Presence)
    ========================================================================== */
 
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 40;
+  left: 0;
+  right: 0;
+  z-index: 50;
   height: var(--header-h);
-  background-color: rgba(19, 14, 10, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--dark-line);
-  color: var(--dark-ink);
-  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
-}
-
-.site-header[data-theme="light"] {
-  background-color: rgba(243, 236, 225, 0.90);
-  border-bottom-color: var(--light-line);
-  color: var(--light-ink);
+  background-color: rgba(15, 11, 8, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
 }
 
 .header-inner {
@@ -249,7 +206,7 @@ section[id] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
 }
 
 .brand {
@@ -259,18 +216,19 @@ section[id] {
   flex-shrink: 0;
 }
 
-.brand-mark {
-  width: 40px;
-  height: 40px;
+.brand-seal {
+  width: 48px;
+  height: 48px;
   padding: 4px;
-  border-radius: var(--radius-sm);
-  background-color: #f6f0e6;
-  border: 1px solid var(--egc-blue-light-edge);
+  border-radius: 50%;
+  background-color: #f7f2ea;
+  border: 1.5px solid var(--egc-blue-edge);
   display: grid;
   place-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
-.brand-mark img {
+.brand-seal img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -284,97 +242,74 @@ section[id] {
 
 .brand-name {
   font-family: var(--font-display);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .brand-sub {
-  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
   line-height: 1.1;
-  color: var(--dark-ink-muted);
-  transition: color 220ms ease;
-}
-
-.site-header[data-theme="light"] .brand-sub {
-  color: var(--light-ink-muted);
+  color: var(--ink-muted);
 }
 
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 
 .nav-link {
   height: 36px;
-  padding-inline: 12px;
-  border-radius: var(--radius-sm);
+  padding-inline: 14px;
+  border-radius: var(--radius-pill);
   display: inline-flex;
   align-items: center;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--dark-ink-secondary);
+  color: var(--ink-secondary);
   transition: color 160ms ease, background-color 160ms ease;
-}
-
-.site-header[data-theme="light"] .nav-link {
-  color: var(--light-ink-secondary);
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
-.ig-link {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--dark-ink-secondary);
-  padding: 8px;
-  border-radius: var(--radius-sm);
-  transition: color 160ms ease;
+.icon-pill-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--egc-blue-edge);
+  background-color: rgba(28, 21, 16, 0.85);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), border-color 160ms ease, background-color 160ms ease;
 }
 
-.site-header[data-theme="light"] .ig-link {
-  color: var(--light-ink-secondary);
+.icon-pill-btn:active {
+  transform: scale(0.95);
+}
+
+.icon-pill-btn svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
 }
 
 .menu-toggle {
   display: none;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--egc-blue-dark-edge);
-  background-color: var(--dark-surface);
-  color: var(--dark-ink);
-  place-items: center;
-  cursor: pointer;
-  transition: transform 140ms var(--ease-out), background-color 160ms ease, border-color 160ms ease;
-}
-
-.menu-toggle:active {
-  transform: scale(0.95);
-}
-
-.menu-toggle svg {
-  width: 18px;
-  height: 18px;
-  stroke-width: 1.6;
-}
-
-.site-header[data-theme="light"] .menu-toggle {
-  background-color: var(--light-surface);
-  border-color: var(--egc-blue-light-edge);
-  color: var(--light-ink);
 }
 
 /* ==========================================================================
-   Buttons & Interactive Controls (Kowalski tactile press)
+   Buttons (Pill + Crisp EGC Blue Border on Secondary)
    ========================================================================== */
 
 .btn {
@@ -382,17 +317,17 @@ section[id] {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 44px;
+  height: 42px;
   padding-inline: 18px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   border: 1px solid transparent;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
   white-space: nowrap;
   user-select: none;
-  transition: transform 150ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  transition: transform 140ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .btn:active {
@@ -400,426 +335,166 @@ section[id] {
 }
 
 .btn svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
-  stroke-width: 1.5;
+  stroke-width: 1.6;
 }
 
 .btn-sm {
-  height: 36px;
-  padding-inline: 14px;
+  height: 38px;
+  padding-inline: 16px;
   font-size: 0.8125rem;
 }
 
-.btn-primary-dark {
-  background-color: var(--amber-accent);
-  color: var(--amber-ink-on-fill);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+.btn-primary {
+  background-color: var(--amber);
+  color: var(--amber-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-.btn-secondary-dark {
-  background-color: var(--dark-raised);
-  border-color: var(--egc-blue-dark-edge);
-  color: var(--dark-ink);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.btn-primary-light {
-  background-color: var(--light-ink);
-  color: var(--light-surface);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-.btn-secondary-light {
-  background-color: var(--light-surface);
-  border-color: var(--egc-blue-light-edge);
-  color: var(--light-ink);
-}
-
-.site-header[data-theme="light"] .header-cta {
-  background-color: var(--light-ink);
-  color: var(--light-surface);
-  box-shadow: none;
+.btn-outline {
+  background-color: rgba(28, 21, 16, 0.82);
+  border-color: var(--egc-blue-edge);
+  color: var(--ink);
 }
 
 /* ==========================================================================
-   Hero & Interactive Coco-Chip Specimen Stage (Dark Habitat)
+   SECTION 1: Full-Viewport 3-Slot Hero Carousel (Moshe Layout + Coco Chip)
    ========================================================================== */
 
-.hero-habitat {
+.hero-stage {
   position: relative;
-  background-color: var(--dark-bg);
-  color: var(--dark-ink);
-  padding-block: 40px 64px;
-  border-bottom: 1px solid var(--dark-line);
+  min-height: 100svh;
+  padding-top: var(--header-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-deep);
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+
+/* Full-Bleed Coco-Chip Stage Backdrop */
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-coco-pan {
+  position: absolute;
+  inset: -4% -8%;
+  will-change: transform;
+}
+
+.hero-coco-pan img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% 72%;
+  filter: brightness(0.68) contrast(1.06) saturate(1.02);
+  transition: filter 260ms ease;
+}
+
+.hero-stage[data-light="studio"] .hero-coco-pan img {
+  filter: brightness(0.72) contrast(1.02) saturate(0.84);
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(15, 11, 8, 0.86) 0%, rgba(15, 11, 8, 0.34) 30%, rgba(15, 11, 8, 0.26) 64%, rgba(15, 11, 8, 0.94) 100%),
+    radial-gradient(75% 70% at 50% 48%, rgba(15, 11, 8, 0) 36%, rgba(15, 11, 8, 0.72) 100%);
+}
+
+.hero-spotlight {
+  position: absolute;
+  top: -140px;
+  left: 50%;
+  width: min(820px, 95vw);
+  height: 620px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 24%, rgba(232, 168, 72, 0.22) 0%, rgba(224, 150, 52, 0.06) 46%, rgba(224, 150, 52, 0) 74%);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.hero-stage[data-light="studio"] .hero-spotlight {
+  background: radial-gradient(ellipse at 50% 24%, rgba(235, 240, 248, 0.16) 0%, rgba(215, 224, 240, 0.05) 46%, rgba(215, 224, 240, 0) 74%);
+}
+
+/* Giant Background Morph Watermark */
+.hero-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding-inline: 32px;
+  pointer-events: none;
+  user-select: none;
   overflow: hidden;
 }
 
-.hero-ambient {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 65% at 74% 26%, rgba(224, 163, 70, 0.12) 0%, rgba(224, 163, 70, 0) 70%),
-    linear-gradient(180deg, var(--dark-deep) 0%, var(--dark-bg) 42%, #19120d 100%);
-}
-
-.hero-grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: clamp(28px, 4vw, 56px);
-  align-items: center;
-}
-
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.hero-heading-group {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.hero-title {
-  margin: 0;
+.hero-watermark span {
   font-family: var(--font-display);
-  font-size: clamp(2.35rem, 4.4vw, 3.85rem);
-  font-weight: 600;
-  line-height: 1.03;
-  letter-spacing: -0.03em;
-  color: var(--dark-ink);
+  font-size: clamp(3rem, 8.8vw, 7.25rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-align: center;
+  color: rgba(245, 237, 226, 0.055);
+  max-width: 18ch;
   text-wrap: balance;
 }
 
-.hero-lead {
-  margin: 0;
-  max-width: 52ch;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  color: var(--dark-ink-secondary);
-}
-
-/* Live Specimen Telemetry Readout Card (Synced with Carousel) */
-.active-specimen-panel {
-  background-color: var(--dark-surface);
-  border: 1px solid var(--dark-line);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  box-shadow: inset 0 1px 0 rgba(255, 245, 230, 0.05);
-}
-
-.specimen-meta-top {
+/* Top Telemetry Strip inside Hero */
+.hero-top-bar {
+  position: relative;
+  z-index: 4;
+  padding-top: 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
-.specimen-code-group {
+.hero-meta-left,
+.hero-meta-right {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--dark-ink-secondary);
-}
-
-.code-badge {
-  color: var(--amber-accent);
-  font-weight: 500;
-}
-
-.meta-divider {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background-color: var(--dark-ink-muted);
-}
-
-.active-morph-name {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--dark-ink);
-}
-
-.genetics-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.gene-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding-inline: 10px;
-  border-radius: var(--radius-xs);
   font-size: 0.75rem;
-  font-weight: 500;
-  background-color: var(--dark-raised);
-  border: 1px solid var(--dark-line);
-  color: var(--dark-ink);
+  color: var(--ink-secondary);
 }
 
-.gene-chip .gene-role {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--dark-ink-muted);
-}
-
-.gene-chip[data-inheritance="recesivo"] {
-  border-color: rgba(224, 163, 70, 0.34);
-  background-color: rgba(224, 163, 70, 0.10);
-}
-
-.gene-chip[data-inheritance="recesivo"] .gene-role {
-  color: var(--amber-accent);
-}
-
-.gene-chip[data-inheritance="het"] {
-  border-style: dashed;
-  border-color: rgba(203, 187, 168, 0.28);
-}
-
-.active-panel-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--dark-line);
-  flex-wrap: wrap;
-}
-
-.price-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.price-label {
-  font-size: 0.75rem;
-  color: var(--dark-ink-muted);
-}
-
-.price-value {
-  font-family: var(--font-mono);
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: var(--dark-ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.panel-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-/* Status Pill */
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 26px;
-  padding-inline: 10px;
-  border-radius: var(--radius-xs);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1;
-}
-
-.status-dot {
+.hero-meta-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: currentColor;
+  background-color: var(--amber);
 }
 
-.status-disponible-dark {
-  background-color: var(--status-avail-bg-dark);
-  color: var(--status-avail-ink-dark);
+.hero-code {
+  color: var(--ink);
+  font-weight: 500;
 }
 
-.status-apartado-dark {
-  background-color: var(--status-hold-bg-dark);
-  color: var(--status-hold-ink-dark);
-}
-
-.status-vendido-dark {
-  background-color: var(--status-sold-bg-dark);
-  color: var(--status-sold-ink-dark);
-}
-
-.status-disponible-light {
-  background-color: var(--status-avail-bg-light);
-  color: var(--status-avail-ink-light);
-}
-
-.status-apartado-light {
-  background-color: var(--status-hold-bg-light);
-  color: var(--status-hold-ink-light);
-}
-
-.status-vendido-light {
-  background-color: var(--status-sold-bg-light);
-  color: var(--status-sold-ink-light);
-}
-
-/* ==========================================================================
-   Coco-Chip Terrarium Carousel Viewport
-   ========================================================================== */
-
-.terrarium-carousel {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-.terrarium-viewport {
-  position: relative;
-  height: clamp(320px, 38vw, 492px);
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--egc-blue-dark-edge);
-  background-color: #120c08;
-  overflow: hidden;
-  isolation: isolate;
-  touch-action: pan-y;
-  cursor: grab;
-  box-shadow:
-    0 24px 48px rgba(8, 5, 3, 0.55),
-    inset 0 1px 0 rgba(255, 244, 228, 0.10);
-}
-
-.terrarium-viewport:active {
-  cursor: grabbing;
-}
-
-/* Oversized Coco-Chip Substrate Bed for Horizontal Panning */
-.coco-bed-layer {
-  position: absolute;
-  inset: -4% -12%;
-  z-index: 0;
-  pointer-events: none;
-  will-change: transform;
-}
-
-.coco-bed-layer img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 56% 74%;
-  filter: contrast(1.04) saturate(1.06);
-}
-
-.coco-bed-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(17, 12, 8, 0.68) 0%, rgba(17, 12, 8, 0.12) 34%, rgba(17, 12, 8, 0.04) 70%, rgba(17, 12, 8, 0.48) 100%),
-    radial-gradient(84% 78% at 54% 60%, rgba(17, 12, 8, 0) 48%, rgba(17, 12, 8, 0.54) 100%);
-}
-
-/* Interactive Basking Spot Light */
-.basking-cone {
-  position: absolute;
-  width: 460px;
-  height: 460px;
-  top: -120px;
-  right: -60px;
-  z-index: 2;
-  pointer-events: none;
-  background: radial-gradient(circle, rgba(238, 174, 78, 0.24) 0%, rgba(224, 150, 52, 0.08) 42%, rgba(224, 150, 52, 0) 72%);
-  mix-blend-mode: screen;
-  will-change: transform, opacity;
-}
-
-.terrarium-viewport[data-light="studio"] .basking-cone {
-  background: radial-gradient(circle, rgba(238, 240, 245, 0.18) 0%, rgba(220, 226, 235, 0.06) 44%, rgba(220, 226, 235, 0) 72%);
-}
-
-.terrarium-viewport[data-light="studio"] .coco-bed-layer img {
-  filter: contrast(1.02) saturate(0.86) brightness(1.04);
-}
-
-/* Top Telemetry HUD Strip (Signature Detail) */
-.terrarium-hud {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  right: 12px;
-  z-index: 6;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  pointer-events: none;
-}
-
-.hud-readings {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  height: 32px;
-  padding-inline: 12px;
-  border-radius: var(--radius-sm);
-  background-color: rgba(18, 13, 9, 0.76);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--dark-line);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--dark-ink-secondary);
-}
-
-.hud-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.hud-dot-warm {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--amber-accent);
-}
-
-.hud-controls-top {
-  pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.light-toggle-btn {
-  height: 32px;
+.light-pill {
+  height: 30px;
   padding-inline: 10px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--egc-blue-dark-edge);
-  background-color: rgba(18, 13, 9, 0.76);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--dark-ink-secondary);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--egc-blue-edge);
+  background-color: rgba(20, 15, 11, 0.72);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   display: inline-flex;
@@ -829,32 +504,90 @@ section[id] {
   transition: transform 140ms var(--ease-out), border-color 160ms ease, color 160ms ease;
 }
 
-.light-toggle-btn:active {
-  transform: scale(0.97);
+.light-pill:active {
+  transform: scale(0.96);
 }
 
-.light-toggle-btn svg {
+.light-pill svg {
   width: 14px;
   height: 14px;
   stroke-width: 1.6;
-  color: var(--amber-accent);
+  color: var(--amber);
 }
 
-/* Stacked Specimen Slides (Zero src-swap flash, true cross-choreography) */
-.stage-slides {
-  position: absolute;
-  inset: 52px 24px 60px;
+/* 3-Slot Horizontal Centerpiece (Prev Preview | Active Spotlight | Next Preview) */
+.hero-trio {
+  position: relative;
   z-index: 4;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(140px, 230px) minmax(0, 1fr) minmax(140px, 230px);
+  align-items: center;
+  gap: clamp(12px, 3vw, 40px);
+  padding-block: 16px;
+}
+
+.side-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(66, 99, 219, 0.24);
+  background-color: rgba(20, 15, 11, 0.34);
+  cursor: pointer;
+  min-height: 200px;
+  transition: transform 200ms var(--ease-out), border-color 180ms ease, background-color 180ms ease;
+}
+
+.side-preview:active {
+  transform: scale(0.97);
+}
+
+.side-preview img {
+  max-width: 185px;
+  max-height: 138px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0.72) saturate(0.88) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.65));
+  transition: transform 220ms var(--ease-out), filter 220ms ease;
+}
+
+.side-preview-code {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--ink-muted);
+}
+
+/* Center Active Specimen Frame */
+.center-showcase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  cursor: grab;
+}
+
+.center-showcase:active {
+  cursor: grabbing;
+}
+
+.center-stage-box {
+  position: relative;
+  width: min(100%, 600px);
+  height: clamp(270px, 44vh, 430px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   place-items: center;
-  min-width: 0;
-  min-height: 0;
-  pointer-events: none;
 }
 
-.stage-slide {
+.center-slide {
   grid-area: 1 / 1;
   width: 100%;
   height: 100%;
@@ -871,332 +604,392 @@ section[id] {
   will-change: transform, opacity;
 }
 
-.stage-slide.is-initial {
+.center-slide.is-initial {
   opacity: 1;
   visibility: visible;
 }
 
-/* Posture-Matched Ground Contact Shadow on Coco Chip */
-.specimen-ground-shadow {
+.contact-shadow {
   position: absolute;
   bottom: var(--shadow-bottom, 6%);
   left: 50%;
-  width: var(--shadow-w, 64%);
+  width: var(--shadow-w, 66%);
   height: var(--shadow-h, 24%);
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(7, 4, 2, 0.90) 0%, rgba(12, 7, 3, 0.58) 48%, rgba(12, 7, 3, 0) 76%);
+  background: radial-gradient(ellipse at center, rgba(6, 4, 2, 0.90) 0%, rgba(12, 7, 3, 0.56) 50%, rgba(12, 7, 3, 0) 78%);
   filter: blur(8px);
   z-index: 0;
 }
 
-.stage-slide img {
+.center-slide img {
   position: relative;
   z-index: 1;
   width: auto;
   height: auto;
-  max-width: var(--snake-max-w, 82%);
+  max-width: var(--snake-max-w, 86%);
   max-height: var(--snake-max-h, 88%);
   object-fit: contain;
   transform: translateY(var(--snake-y, 2%));
   filter:
-    drop-shadow(0 14px 16px rgba(8, 5, 2, 0.74))
-    drop-shadow(0 3px 5px rgba(8, 5, 2, 0.55));
+    brightness(1.04)
+    contrast(1.03)
+    drop-shadow(0 18px 20px rgba(6, 4, 2, 0.78))
+    drop-shadow(0 4px 6px rgba(6, 4, 2, 0.52));
   user-select: none;
   -webkit-user-drag: none;
 }
 
-/* Foreground Out-of-Focus Coco Husk Chips for Depth Parallax */
-.coco-fg-chips {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.fg-chip {
-  position: absolute;
-  bottom: -14px;
-  width: 68px;
-  height: 36px;
-  border-radius: 8px 14px 6px 10px;
-  background: linear-gradient(135deg, #3b2617 0%, #190f08 100%);
-  opacity: 0.65;
-  filter: blur(4px);
-}
-
-.fg-chip-left {
-  left: 6%;
-  transform: rotate(-14deg);
-}
-
-.fg-chip-right {
-  right: 8%;
-  width: 84px;
-  height: 40px;
-  transform: rotate(11deg);
-}
-
-/* Stage Bottom Controls Bar */
-.stage-bottom-bar {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  right: 12px;
-  z-index: 6;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  pointer-events: none;
-}
-
-.drag-hint {
+/* Prominent EGC Logo Stamp under/beside Centerpiece */
+.stage-brand-stamp {
+  margin-top: 8px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding-inline: 12px;
-  border-radius: var(--radius-sm);
-  background-color: rgba(18, 13, 9, 0.74);
+  gap: 10px;
+  padding: 5px 12px 5px 6px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(20, 15, 11, 0.74);
+  border: 1px solid var(--egc-blue-edge);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--dark-line);
-  font-size: 0.75rem;
-  color: var(--dark-ink-secondary);
 }
 
-.drag-hint svg {
-  width: 16px;
-  height: 16px;
-  stroke-width: 1.5;
-  color: var(--amber-accent);
+.stage-brand-stamp img {
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  border-radius: 50%;
+  background-color: #f7f2ea;
+  object-fit: contain;
 }
 
-.stage-nav-btns {
-  pointer-events: auto;
+.stage-brand-stamp span {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--ink-secondary);
+}
+
+/* Bottom 3-Zone Bar inside Hero (Moshe Signature) */
+.hero-bottom-bar {
+  position: relative;
+  z-index: 4;
+  padding-block: 16px 26px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-specimen-info {
+  min-width: 0;
+}
+
+.hero-morph-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.hero-specimen-meta {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+
+/* Center Stepper: < 01 02 03 04 05 06 > */
+.hero-stepper {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
-.stage-arrow {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--egc-blue-dark-edge);
-  background-color: rgba(26, 19, 14, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--dark-ink);
+.stepper-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--egc-blue-edge);
+  background-color: rgba(28, 21, 16, 0.84);
+  color: var(--ink);
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: transform 140ms var(--ease-out), background-color 160ms ease, border-color 160ms ease;
+  transition: transform 140ms var(--ease-out), border-color 160ms ease, background-color 160ms ease;
 }
 
-.stage-arrow:active {
-  transform: scale(0.95);
+.stepper-arrow:active {
+  transform: scale(0.94);
 }
 
-.stage-arrow svg {
-  width: 18px;
-  height: 18px;
+.stepper-arrow svg {
+  width: 17px;
+  height: 17px;
   stroke-width: 1.6;
 }
 
-/* 6-Slot Coco-Chip Specimen Dock (Nested Radius: outer 14px - 6px pad = 8px inner) */
-.coco-dock {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-  padding: 6px;
-  border-radius: 14px;
-  background-color: var(--dark-surface);
-  border: 1px solid var(--dark-line);
-}
-
-.dock-item {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+.stepper-numbers {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 8px 6px;
-  min-height: 76px;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  background-color: transparent;
+  gap: 2px;
+}
+
+.step-num {
+  position: relative;
+  min-width: 32px;
+  height: 36px;
+  padding-inline: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: transform 140ms var(--ease-out), background-color 160ms ease, border-color 160ms ease;
+  transition: color 150ms ease;
 }
 
-.dock-item:active {
-  transform: scale(0.97);
+.step-num::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--amber);
+  transform: scaleX(0);
+  transition: transform 200ms var(--ease-out);
 }
 
-.dock-item[aria-selected="true"] {
-  background-color: var(--dark-raised);
-  border-color: rgba(224, 163, 70, 0.50);
-  box-shadow: inset 0 1px 0 rgba(255, 245, 230, 0.08);
+.step-num[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 600;
 }
 
-.dock-thumb {
-  width: 100%;
+.step-num[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Right Price & Actions */
+.hero-right-cta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-price {
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  margin-right: 4px;
+}
+
+.scroll-down-btn {
+  width: 38px;
   height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background-color: transparent;
+  color: var(--ink-secondary);
   display: grid;
   place-items: center;
+  transition: transform 140ms var(--ease-out), border-color 160ms ease, color 160ms ease;
 }
 
-.dock-thumb img {
-  max-width: 92%;
-  max-height: 38px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.55));
+.scroll-down-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.6;
 }
 
-.dock-code {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1;
-  color: var(--dark-ink-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.dock-item[aria-selected="true"] .dock-code {
-  color: var(--amber-accent);
+/* Status Pills */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding-inline: 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 500;
+  line-height: 1;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.status-disponible {
+  background-color: var(--avail-bg);
+  color: var(--avail-ink);
+}
+
+.status-apartado {
+  background-color: var(--hold-bg);
+  color: var(--hold-ink);
+}
+
+.status-vendido {
+  background-color: var(--sold-bg);
+  color: var(--sold-ink);
 }
 
 /* ==========================================================================
-   Section 2: Light Editorial Catalog (Dry Coco Fiber & Warm Sand)
+   SECTION 2: Subtle Divider Ticker Strip
+   ========================================================================== */
+
+.ticker-strip {
+  background-color: var(--bg-deep);
+  border-block: 1px solid var(--line);
+  padding-block: 12px;
+}
+
+.ticker-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.ticker-sep {
+  color: var(--amber);
+}
+
+/* ==========================================================================
+   SECTION 3: Simple NocoDB-Ready Catalog (Moshe Clean Grid)
    ========================================================================== */
 
 .catalog-section {
-  background-color: var(--light-bg);
-  color: var(--light-ink);
+  background-color: var(--bg);
   padding-block: 80px 96px;
-  border-bottom: 1px solid var(--light-line);
+  border-bottom: 1px solid var(--line);
 }
 
-.section-head {
+.catalog-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 32px;
+  margin-bottom: 36px;
   flex-wrap: wrap;
 }
 
-.section-head-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 62ch;
-}
-
-.section-title {
-  margin: 0;
+.catalog-title {
+  margin: 0 0 10px;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+  font-size: clamp(2rem, 3.8vw, 3rem);
   font-weight: 600;
-  line-height: 1.08;
+  line-height: 1.05;
   letter-spacing: -0.025em;
-  color: var(--light-ink);
+  color: var(--ink);
 }
 
-.section-desc {
+.catalog-sub {
   margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--light-ink-secondary);
+  max-width: 58ch;
+  color: var(--ink-secondary);
+  font-size: 0.9375rem;
 }
 
-.demo-note-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding-inline: 12px;
-  border-radius: var(--radius-sm);
-  background-color: var(--light-recessed);
-  border: 1px solid var(--light-line);
+.registry-counter {
+  font-family: var(--font-mono);
   font-size: 0.8125rem;
-  color: var(--light-ink-secondary);
+  color: var(--ink-secondary);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
 }
 
-.demo-note-badge svg {
-  width: 16px;
-  height: 16px;
-  stroke-width: 1.5;
-  color: var(--husk-accent);
+.registry-counter strong {
+  color: var(--amber);
+  font-weight: 500;
 }
 
-/* Recessed Dry-Coir Filter Console */
-.filter-console {
-  background-color: var(--light-recessed);
-  border: 1px solid var(--light-line);
-  border-radius: var(--radius-lg);
-  padding: 16px;
+/* Simple Filter Bar (NocoDB fields: search, sex, stage, sort, available-only) */
+.filter-bar {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 14px;
+  padding: 18px;
+  margin-bottom: 40px;
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
 }
 
-.filter-top-row {
+.filter-row-main {
   display: grid;
-  grid-template-columns: minmax(220px, 1.3fr) auto auto;
-  gap: 12px;
+  grid-template-columns: minmax(220px, 1.3fr) auto auto minmax(180px, 0.7fr);
+  gap: 14px;
   align-items: end;
 }
 
-.control-group {
+.filter-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
-.control-label {
-  font-size: 0.8125rem;
+.filter-label {
+  font-size: 0.75rem;
   font-weight: 500;
-  color: var(--light-ink-secondary);
+  color: var(--ink-muted);
 }
 
-.search-box {
+.search-wrap {
   position: relative;
   display: flex;
   align-items: center;
 }
 
-.search-box svg {
+.search-wrap svg {
   position: absolute;
   left: 12px;
-  width: 18px;
-  height: 18px;
-  stroke-width: 1.5;
-  color: var(--light-ink-muted);
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.6;
+  color: var(--ink-muted);
   pointer-events: none;
 }
 
-.search-input {
+.field-input,
+.field-select {
   width: 100%;
   height: 40px;
-  padding: 0 36px 0 38px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--light-line-strong);
-  background-color: var(--light-surface);
-  color: var(--light-ink);
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg);
+  color: var(--ink);
   font-size: 0.875rem;
-  transition: border-color 160ms ease, background-color 160ms ease;
+  padding-inline: 12px;
+  transition: border-color 160ms ease;
 }
 
-.search-input::placeholder {
-  color: var(--light-ink-muted);
+.field-input {
+  padding-left: 36px;
+  padding-right: 34px;
+}
+
+.field-input::placeholder {
+  color: var(--ink-muted);
 }
 
 .search-clear {
@@ -1204,10 +997,10 @@ section[id] {
   right: 6px;
   width: 28px;
   height: 28px;
-  border-radius: var(--radius-xs);
   border: 0;
+  border-radius: var(--radius-xs);
   background: transparent;
-  color: var(--light-ink-muted);
+  color: var(--ink-muted);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -1215,30 +1008,29 @@ section[id] {
 
 .search-clear svg {
   position: static;
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
 }
 
-/* Segmented Toggle Pills */
-.segmented-group {
+.seg-group {
   display: inline-flex;
   align-items: center;
-  padding: 4px;
+  padding: 3px;
   gap: 2px;
-  border-radius: 10px;
-  background-color: var(--light-surface);
-  border: 1px solid var(--light-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg);
+  border: 1px solid var(--line);
   min-height: 40px;
   flex-wrap: wrap;
 }
 
 .seg-btn {
   height: 32px;
-  padding-inline: 12px;
-  border-radius: var(--radius-xs);
+  padding-inline: 11px;
   border: 0;
-  background-color: transparent;
-  color: var(--light-ink-secondary);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--ink-secondary);
   font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
@@ -1250,102 +1042,106 @@ section[id] {
 }
 
 .seg-btn[aria-pressed="true"] {
-  background-color: var(--light-ink);
-  color: var(--light-surface);
+  background-color: var(--raised);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--egc-blue-edge);
 }
 
-/* Genetic Quick-Filter Strip */
-.gene-filter-row {
+.filter-row-sub {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding-top: 12px;
-  border-top: 1px solid var(--light-line);
+  border-top: 1px solid var(--line);
   flex-wrap: wrap;
 }
 
-.gene-filter-pills {
-  display: flex;
+.avail-toggle {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.gene-filter-btn {
-  height: 30px;
-  padding-inline: 12px;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--light-line-strong);
-  background-color: var(--light-surface);
-  color: var(--light-ink-secondary);
+  gap: 10px;
   font-size: 0.8125rem;
-  font-weight: 500;
+  color: var(--ink-secondary);
   cursor: pointer;
-  transition: transform 130ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  user-select: none;
 }
 
-.gene-filter-btn:active {
-  transform: scale(0.97);
+.avail-toggle input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 36px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background-color: var(--raised);
+  border: 1px solid var(--line-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-.gene-filter-btn[aria-pressed="true"] {
-  background-color: var(--husk-accent);
-  border-color: var(--husk-accent);
-  color: #fdfaf5;
+.avail-toggle input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--ink-secondary);
+  transition: transform 180ms var(--ease-out), background-color 160ms ease;
 }
 
-.filter-meta-status {
-  display: flex;
+.avail-toggle input:checked {
+  background-color: var(--amber);
+  border-color: var(--amber);
+}
+
+.avail-toggle input:checked::after {
+  transform: translateX(16px);
+  background-color: var(--amber-ink);
+}
+
+.filter-status-right {
+  display: inline-flex;
   align-items: center;
   gap: 12px;
   font-size: 0.8125rem;
-  color: var(--light-ink-secondary);
+  color: var(--ink-muted);
 }
 
-.filter-count {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.reset-link {
+.reset-btn {
   border: 0;
-  padding: 4px 8px;
-  border-radius: var(--radius-xs);
-  background-color: transparent;
-  color: var(--husk-accent);
+  background: transparent;
+  color: var(--amber);
+  font-size: 0.8125rem;
   font-weight: 500;
   text-decoration: underline;
   cursor: pointer;
+  padding: 2px 4px;
 }
 
-/* Specimen Cards Grid (Outer radius 16px - 8px pad = 8px plinth radius) */
+/* 3-Column Clean Specimen Grid (Moshe Anatomy) */
 .specimen-grid {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 44px 32px;
 }
 
 .specimen-card {
-  background-color: var(--light-surface);
-  border: 1px solid var(--light-line);
-  border-radius: var(--radius-lg);
-  padding: 8px;
   display: flex;
   flex-direction: column;
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+  gap: 14px;
 }
 
-/* Coco-Chip Plinth inside Card */
-.card-plinth {
+.card-studio-box {
   position: relative;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--egc-blue-light-edge);
+  aspect-ratio: 4 / 4.15;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--egc-blue-edge);
+  background-color: #120c08;
   overflow: hidden;
   isolation: isolate;
-  background-color: #2b1d13;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
@@ -1353,59 +1149,30 @@ section[id] {
   transition: border-color 180ms ease;
 }
 
-.plinth-bg {
+.card-studio-bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   z-index: 0;
-  filter: brightness(0.92) contrast(1.03);
-  transition: transform 320ms var(--ease-out);
+  filter: brightness(0.64) contrast(1.06);
 }
 
-.plinth-scrim {
+.card-studio-scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(180deg, rgba(22, 15, 10, 0.42) 0%, rgba(22, 15, 10, 0.04) 40%, rgba(22, 15, 10, 0.34) 100%);
+    linear-gradient(180deg, rgba(15, 11, 8, 0.62) 0%, rgba(15, 11, 8, 0.08) 38%, rgba(15, 11, 8, 0.56) 100%),
+    radial-gradient(80% 75% at 50% 54%, rgba(15, 11, 8, 0) 42%, rgba(15, 11, 8, 0.54) 100%);
 }
 
-.plinth-shadow {
+.card-top-overlay {
   position: absolute;
-  bottom: var(--shadow-bottom, 12%);
-  left: 50%;
-  width: var(--shadow-w, 66%);
-  height: var(--shadow-h, 22%);
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(14, 8, 3, 0.85) 0%, rgba(18, 10, 4, 0.48) 50%, rgba(18, 10, 4, 0) 76%);
-  filter: blur(6px);
-  z-index: 2;
-  transition: transform 240ms var(--ease-out), opacity 240ms ease;
-}
-
-.plinth-cutout {
-  position: relative;
-  z-index: 3;
-  width: auto;
-  height: auto;
-  max-width: var(--snake-max-w, 82%);
-  max-height: var(--snake-max-h, 80%);
-  object-fit: contain;
-  transform: translateY(var(--snake-y, 4%));
-  filter:
-    drop-shadow(0 10px 12px rgba(12, 7, 3, 0.62))
-    drop-shadow(0 2px 4px rgba(12, 7, 3, 0.45));
-  transition: transform 240ms var(--ease-out);
-}
-
-.plinth-badges {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  right: 10px;
+  top: 14px;
+  left: 14px;
+  right: 14px;
   z-index: 4;
   display: flex;
   align-items: center;
@@ -1414,139 +1181,99 @@ section[id] {
   pointer-events: none;
 }
 
-.sex-chip {
-  height: 26px;
-  padding-inline: 8px;
-  border-radius: var(--radius-xs);
-  background-color: rgba(20, 14, 9, 0.78);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  color: var(--dark-ink);
+.card-id-tag {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+  color: var(--ink);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(15, 11, 8, 0.72);
+  border: 1px solid var(--line);
 }
 
-.card-content {
-  padding: 16px 12px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  flex: 1;
+.card-cutout {
+  position: relative;
+  z-index: 3;
+  width: auto;
+  height: auto;
+  max-width: var(--snake-max-w, 84%);
+  max-height: var(--snake-max-h, 80%);
+  object-fit: contain;
+  transform: translateY(var(--snake-y, 3%));
+  filter:
+    brightness(1.03)
+    drop-shadow(0 14px 16px rgba(6, 4, 2, 0.74))
+    drop-shadow(0 3px 5px rgba(6, 4, 2, 0.5));
+  transition: transform 240ms var(--ease-out);
 }
 
-.card-meta-line {
+.card-logo-seal {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 4;
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+  border-radius: 50%;
+  background-color: #f7f2ea;
+  border: 1.5px solid var(--egc-blue-badge-edge);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.card-logo-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-title-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 0.8125rem;
-  color: var(--light-ink-muted);
+  gap: 12px;
 }
 
-.card-code {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  color: var(--husk-accent);
-}
-
-.card-title {
+.card-morph {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.015em;
-  color: var(--light-ink);
-}
-
-.card-title a:focus-visible {
-  outline-offset: 2px;
-}
-
-.card-genes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.card-gene-tag {
-  height: 24px;
-  padding-inline: 8px;
-  border-radius: var(--radius-xs);
-  background-color: var(--light-raised);
-  border: 1px solid var(--light-line);
-  font-size: 0.75rem;
-  color: var(--light-ink-secondary);
-  display: inline-flex;
-  align-items: center;
-}
-
-.card-gene-tag[data-inheritance="recesivo"] {
-  background-color: #f4e6d2;
-  border-color: rgba(138, 73, 22, 0.25);
-  color: var(--husk-accent);
-  font-weight: 500;
-}
-
-.card-footer {
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid var(--light-line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  color: var(--ink);
 }
 
 .card-price {
   font-family: var(--font-mono);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 500;
-  color: var(--light-ink);
+  color: var(--amber);
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
+.card-meta-line {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+
 .card-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
 }
 
-.card-btn {
-  height: 32px;
-  padding-inline: 10px;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--egc-blue-light-edge);
-  background-color: var(--light-surface);
-  color: var(--light-ink);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  transition: transform 130ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
-}
-
-.card-btn:active {
-  transform: scale(0.96);
-}
-
-.card-btn-fill {
-  background-color: var(--light-ink);
-  border-color: var(--light-ink);
-  color: var(--light-surface);
-}
-
-/* Empty Filter State */
-.empty-catalog {
-  padding: 48px 24px;
+.empty-state {
+  padding: 56px 24px;
   border-radius: var(--radius-lg);
-  border: 1px dashed var(--light-line-strong);
-  background-color: var(--light-surface);
+  border: 1px dashed var(--line-strong);
+  background-color: var(--surface);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -1554,35 +1281,28 @@ section[id] {
   gap: 12px;
 }
 
-.empty-catalog h3 {
+.empty-state h3 {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.25rem;
-  font-weight: 600;
 }
 
-.empty-catalog p {
+.empty-state p {
   margin: 0;
-  color: var(--light-ink-secondary);
-  max-width: 44ch;
+  color: var(--ink-secondary);
 }
 
 /* ==========================================================================
-   Section 3: Dark Humus Contact Band & Footer
+   SECTION 4: Nuevos Nacimientos y Proyectos en Camino (Clean Horizontal Band)
    ========================================================================== */
 
-.contact-band {
-  background-color: var(--dark-bg);
-  color: var(--dark-ink);
+.projects-band {
+  background-color: var(--surface);
   padding-block: 72px;
-  border-bottom: 1px solid var(--dark-line);
+  border-bottom: 1px solid var(--line);
 }
 
-.contact-card {
-  background-color: var(--dark-surface);
-  border: 1px solid var(--dark-line-strong);
-  border-radius: var(--radius-xl);
-  padding: clamp(28px, 4vw, 48px);
+.projects-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1590,274 +1310,100 @@ section[id] {
   flex-wrap: wrap;
 }
 
-.contact-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 56ch;
+.projects-copy {
+  max-width: 58ch;
 }
 
-.contact-title {
-  margin: 0;
+.projects-title {
+  margin: 0 0 10px;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.025em;
 }
 
-.contact-desc {
+.projects-desc {
   margin: 0;
-  color: var(--dark-ink-secondary);
+  color: var(--ink-secondary);
+  font-size: 0.9375rem;
   line-height: 1.6;
 }
 
-.contact-actions {
+.projects-actions {
   display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
 }
 
+/* ==========================================================================
+   Footer (Moshe 2-Row Clean Architecture + Prominent EGC Logo)
+   ========================================================================== */
+
 .site-footer {
-  background-color: var(--dark-deep);
-  color: var(--dark-ink-muted);
-  padding-block: 28px;
-  font-size: 0.8125rem;
+  background-color: var(--bg-deep);
+  padding-block: 44px 32px;
 }
 
-.footer-inner {
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom {
+  padding-top: 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
 }
 
 /* ==========================================================================
-   Quick-View Specimen Sheet (<dialog> with Kowalski Drawer Curve)
+   Individual Specimen Page (/ejemplares/?codigo=EGC-00X)
    ========================================================================== */
 
-.specimen-dialog {
-  padding: 0;
-  margin: 0 0 0 auto;
-  width: min(100vw, 560px);
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  border: 0;
-  border-left: 1px solid var(--light-line-strong);
-  background-color: var(--light-surface);
-  color: var(--light-ink);
-  box-shadow: -24px 0 64px rgba(12, 8, 5, 0.35);
-  transform: translateX(100%);
-  opacity: 0;
-  transition:
-    transform 340ms var(--ease-drawer),
-    opacity 240ms ease,
-    overlay 340ms allow-discrete,
-    display 340ms allow-discrete;
+.ficha-main {
+  padding-top: calc(var(--header-h) + 32px);
+  padding-bottom: 88px;
+  min-height: calc(100svh - 200px);
 }
 
-.specimen-dialog[open] {
-  transform: translateX(0);
-  opacity: 1;
-}
-
-@starting-style {
-  .specimen-dialog[open] {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-}
-
-.specimen-dialog::backdrop {
-  background-color: rgba(14, 10, 7, 0);
-  backdrop-filter: blur(0px);
-  transition:
-    background-color 280ms ease,
-    backdrop-filter 280ms ease,
-    overlay 340ms allow-discrete,
-    display 340ms allow-discrete;
-}
-
-.specimen-dialog[open]::backdrop {
-  background-color: rgba(14, 10, 7, 0.62);
-  backdrop-filter: blur(4px);
-}
-
-@starting-style {
-  .specimen-dialog[open]::backdrop {
-    background-color: rgba(14, 10, 7, 0);
-    backdrop-filter: blur(0px);
-  }
-}
-
-.dialog-shell {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-}
-
-.dialog-topbar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background-color: rgba(250, 246, 240, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--light-line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.dialog-close {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--light-line-strong);
-  background-color: var(--light-bg);
-  color: var(--light-ink);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform 130ms var(--ease-out), background-color 150ms ease;
-}
-
-.dialog-close:active {
-  transform: scale(0.95);
-}
-
-.dialog-close svg {
-  width: 18px;
-  height: 18px;
-  stroke-width: 1.6;
-}
-
-.dialog-body {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.dialog-stage {
-  position: relative;
-  aspect-ratio: 16 / 11;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--egc-blue-light-strong);
-  overflow: hidden;
-  background-color: var(--dark-bg);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  place-items: center;
-  isolation: isolate;
-}
-
-.dialog-stage .plinth-bg {
-  object-position: center 65%;
-}
-
-.dialog-specs-table {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.spec-cell {
-  background-color: var(--light-bg);
-  border: 1px solid var(--light-line);
-  border-radius: var(--radius-md);
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.spec-cell dt {
-  font-size: 0.75rem;
-  color: var(--light-ink-muted);
-}
-
-.spec-cell dd {
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--light-ink);
-}
-
-.gene-breakdown-list {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--light-line);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
-
-.gene-breakdown-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px;
-  background-color: var(--light-bg);
-  border-bottom: 1px solid var(--light-line);
-  font-size: 0.875rem;
-}
-
-.gene-breakdown-item:last-child {
-  border-bottom: 0;
-}
-
-.gene-breakdown-name {
-  font-weight: 500;
-  color: var(--light-ink);
-}
-
-.gene-breakdown-type {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--husk-accent);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-/* ==========================================================================
-   Individual Specimen Page (/ejemplares/)
-   ========================================================================== */
-
-.ficha-hero {
-  background-color: var(--dark-bg);
-  color: var(--dark-ink);
-  padding-block: 32px 64px;
-  border-bottom: 1px solid var(--dark-line);
-}
-
-.ficha-breadcrumb {
+.ficha-back {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   height: 36px;
-  padding-inline: 12px;
-  margin-bottom: 24px;
-  border-radius: var(--radius-sm);
-  background-color: var(--dark-surface);
-  border: 1px solid var(--dark-line);
+  padding-inline: 14px;
+  margin-bottom: 28px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--egc-blue-edge);
+  background-color: var(--surface);
   font-size: 0.875rem;
-  color: var(--dark-ink-secondary);
+  color: var(--ink-secondary);
   transition: transform 140ms var(--ease-out), border-color 160ms ease, color 160ms ease;
 }
 
-.ficha-breadcrumb:active {
+.ficha-back:active {
   transform: scale(0.97);
 }
 
-.ficha-breadcrumb svg {
+.ficha-back svg {
   width: 16px;
   height: 16px;
   stroke-width: 1.6;
@@ -1865,100 +1411,117 @@ section[id] {
 
 .ficha-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(28px, 4vw, 56px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: center;
 }
 
 .ficha-stage {
   position: relative;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 4 / 3.8;
   border-radius: var(--radius-xl);
-  border: 1px solid var(--egc-blue-dark-edge);
-  overflow: hidden;
+  border: 1px solid var(--egc-blue-edge);
   background-color: #120c08;
+  overflow: hidden;
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   place-items: center;
-  box-shadow: 0 24px 48px rgba(8, 5, 3, 0.5);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
 }
 
-.ficha-stage .plinth-cutout {
-  max-width: var(--snake-max-w, 82%);
-  max-height: var(--snake-max-h, 82%);
-}
-
-.ficha-summary {
+.ficha-info {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
+.ficha-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ficha-code {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--amber);
+}
+
 .ficha-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-size: clamp(2rem, 4vw, 3.1rem);
   font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.025em;
 }
 
-.ficha-price-row {
+.ficha-specs {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-block: 18px;
+  border-block: 1px solid var(--line);
+}
+
+.ficha-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ficha-spec-item dt {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.ficha-spec-item dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ficha-price-block {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding-block: 16px;
-  border-block: 1px solid var(--dark-line);
 }
 
 .ficha-price {
   font-family: var(--font-mono);
   font-size: 1.75rem;
   font-weight: 500;
-  color: var(--amber-accent);
+  color: var(--amber);
   font-variant-numeric: tabular-nums;
 }
 
-.ficha-details-section {
-  background-color: var(--light-bg);
-  color: var(--light-ink);
-  padding-block: 64px 80px;
-}
-
-.ficha-details-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-bottom: 56px;
-}
-
-.ficha-panel {
-  background-color: var(--light-surface);
-  border: 1px solid var(--light-line);
-  border-radius: var(--radius-lg);
-  padding: 24px;
+.ficha-actions {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.ficha-panel h2 {
+.ficha-note {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
 }
 
-.ficha-Adjacent-nav {
+.ficha-adjacent {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 24px;
-  border-top: 1px solid var(--light-line);
   flex-wrap: wrap;
 }
 
@@ -1968,96 +1531,53 @@ section[id] {
 
 @media (hover: hover) and (pointer: fine) {
   .nav-link:hover {
-    color: var(--dark-ink);
-    background-color: rgba(245, 237, 226, 0.08);
+    color: var(--ink);
+    background-color: rgba(245, 237, 226, 0.07);
   }
 
-  .site-header[data-theme="light"] .nav-link:hover {
-    color: var(--light-ink);
-    background-color: rgba(30, 22, 16, 0.06);
+  .btn-primary:hover {
+    background-color: var(--amber-hover);
   }
 
-  .ig-link:hover {
-    color: var(--amber-accent);
+  .btn-outline:hover,
+  .icon-pill-btn:hover,
+  .stepper-arrow:hover,
+  .light-pill:hover,
+  .ficha-back:hover {
+    border-color: var(--egc-blue-strong);
+    color: var(--ink);
   }
 
-  .site-header[data-theme="light"] .ig-link:hover {
-    color: var(--husk-accent);
+  .scroll-down-btn:hover {
+    border-color: var(--amber);
+    color: var(--ink);
   }
 
-  .btn-primary-dark:hover {
-    background-color: var(--amber-accent-hover);
+  .side-preview:hover {
+    border-color: var(--egc-blue-strong);
+    background-color: rgba(28, 21, 16, 0.55);
   }
 
-  .btn-secondary-dark:hover {
-    border-color: var(--egc-blue-dark-strong);
-    background-color: #34281e;
+  .side-preview:hover img {
+    transform: scale(1.06);
+    filter: brightness(0.95) saturate(1) drop-shadow(0 12px 16px rgba(0, 0, 0, 0.72));
   }
 
-  .btn-primary-light:hover {
-    background-color: #33261c;
-  }
-
-  .btn-secondary-light:hover {
-    border-color: var(--egc-blue);
-    background-color: var(--light-raised);
-  }
-
-  .stage-arrow:hover {
-    background-color: var(--dark-raised);
-    border-color: var(--egc-blue-dark-strong);
-  }
-
-  .light-toggle-btn:hover {
-    border-color: var(--egc-blue-dark-strong);
-    color: var(--dark-ink);
-  }
-
-  .dock-item:hover {
-    border-color: var(--egc-blue-dark-edge);
-    background-color: rgba(245, 237, 226, 0.05);
+  .step-num:hover {
+    color: var(--ink);
   }
 
   .seg-btn:not([aria-pressed="true"]):hover {
-    color: var(--light-ink);
-    background-color: rgba(30, 22, 16, 0.05);
+    color: var(--ink);
+    background-color: rgba(245, 237, 226, 0.05);
   }
 
-  .gene-filter-btn:not([aria-pressed="true"]):hover {
-    border-color: var(--egc-blue-light-strong);
-    color: var(--light-ink);
+  .specimen-card:hover .card-studio-box {
+    border-color: var(--egc-blue-strong);
   }
 
-  .specimen-card:hover {
-    border-color: var(--light-line-strong);
-    box-shadow: 0 12px 28px rgba(30, 22, 16, 0.07);
-  }
-
-  .specimen-card:hover .card-plinth {
-    border-color: var(--egc-blue-light-strong);
-  }
-
-  .specimen-card:hover .plinth-cutout {
-    transform: translateY(calc(var(--snake-y, 4%) - 3%)) scale(1.025);
-  }
-
-  .specimen-card:hover .plinth-shadow {
-    transform: translateX(-50%) scale(0.95);
-    opacity: 0.78;
-  }
-
-  .card-btn:hover {
-    border-color: var(--egc-blue);
-    background-color: var(--light-raised);
-  }
-
-  .card-btn-fill:hover {
-    background-color: #34271d;
-  }
-
-  .ficha-breadcrumb:hover {
-    border-color: var(--dark-line-strong);
-    color: var(--dark-ink);
+  .specimen-card:hover .card-cutout {
+    transform: translateY(calc(var(--snake-y, 3%) - 2.5%)) scale(1.03);
   }
 }
 
@@ -2065,50 +1585,52 @@ section[id] {
    Responsive Breakpoints
    ========================================================================== */
 
-@media (max-width: 1040px) {
-  .hero-grid,
-  .habitat-layout,
-  .ficha-grid {
+@media (max-width: 1080px) {
+  .hero-trio {
+    grid-template-columns: minmax(100px, 160px) minmax(0, 1fr) minmax(100px, 160px);
+  }
+
+  .hero-bottom-bar {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 
-  .terrarium-viewport {
-    height: clamp(300px, 54vw, 440px);
+  .hero-right-cta {
+    justify-content: flex-start;
   }
 
-  .filter-top-row {
+  .filter-row-main {
     grid-template-columns: 1fr 1fr;
   }
 
-  .filter-top-row .control-group:first-child {
+  .filter-row-main .filter-field:first-child {
     grid-column: 1 / -1;
   }
 
   .specimen-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .ficha-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 780px) {
-  .ig-link {
-    display: none;
-  }
-
   .menu-toggle {
     display: grid;
   }
 
   .main-nav {
     position: absolute;
-    top: calc(var(--header-h) - 4px);
+    top: calc(var(--header-h) - 6px);
     right: 0;
-    width: min(220px, calc(100vw - 32px));
+    width: min(210px, calc(100vw - 32px));
     padding: 6px;
     border-radius: var(--radius-md);
-    background-color: var(--dark-surface);
-    border: 1px solid var(--dark-line-strong);
-    box-shadow: 0 16px 36px rgba(8, 5, 3, 0.45);
-    display: flex;
+    background-color: var(--surface);
+    border: 1px solid var(--egc-blue-edge);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
     flex-direction: column;
     align-items: stretch;
     gap: 2px;
@@ -2119,12 +1641,6 @@ section[id] {
     transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out), visibility 160ms;
   }
 
-  .site-header[data-theme="light"] .main-nav {
-    background-color: var(--light-surface);
-    border-color: var(--light-line-strong);
-    box-shadow: 0 16px 36px rgba(30, 22, 16, 0.14);
-  }
-
   .site-header[data-menu-open="true"] .main-nav {
     opacity: 1;
     visibility: visible;
@@ -2132,86 +1648,52 @@ section[id] {
   }
 
   .nav-link {
+    border-radius: var(--radius-sm);
     height: 40px;
-    padding-inline: 12px;
-    font-size: 0.9375rem;
+  }
+
+  .side-preview {
+    display: none;
+  }
+
+  .hero-trio {
+    grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 640px) {
   .wrap {
     width: calc(100% - 32px);
   }
 
-  .brand-sub {
+  .brand-sub,
+  .header-ig-btn {
     display: none;
   }
 
-  .hero-habitat {
-    padding-block: 24px 48px;
+  .brand-seal {
+    width: 42px;
+    height: 42px;
   }
 
-  .terrarium-viewport {
-    height: clamp(276px, 74vw, 348px);
+  .center-stage-box {
+    height: clamp(230px, 58vw, 310px);
   }
 
-  .stage-slides {
-    inset: 48px 16px 56px;
-  }
-
-  .drag-hint span {
-    font-size: 0.6875rem;
-  }
-
-  .hud-item-hide-sm {
+  .scroll-down-btn {
     display: none;
   }
 
-  .coco-dock {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .dock-item {
-    min-height: 64px;
-  }
-
-  .filter-top-row,
+  .filter-row-main,
   .specimen-grid,
-  .ficha-details-grid,
-  .instrument-metrics,
-  .dialog-specs-table {
+  .ficha-specs {
     grid-template-columns: 1fr;
   }
 
-  .ledger-row {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-
-  .specimen-dialog {
-    width: 100vw;
-    height: 92dvh;
-    margin: auto 0 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--light-line-strong);
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    transform: translateY(100%);
-  }
-
-  .specimen-dialog[open] {
-    transform: translateY(0);
-  }
-
-  @starting-style {
-    .specimen-dialog[open] {
-      transform: translateY(100%);
-    }
+  .card-actions {
+    grid-template-columns: 1fr 1fr;
   }
 }
-
-/* ==========================================================================
-   Accessibility: Reduced Motion
-   ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -2226,11 +1708,10 @@ section[id] {
     transition-duration: 120ms !important;
   }
 
-  .specimen-dialog,
-  .specimen-card:hover .plinth-cutout,
+  .specimen-card:hover .card-cutout,
+  .side-preview:hover img,
   .btn:active,
-  .stage-arrow:active,
-  .dock-item:active {
+  .stepper-arrow:active {
     transform: none !important;
   }
 }
