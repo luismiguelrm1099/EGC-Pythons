@@ -549,6 +549,7 @@ if (grid) {
       <a class="card-studio-box" href="/ejemplares/?codigo=${encodeURIComponent(spec.code)}" style="${postureStyle(spec)}" aria-label="Ver ficha de ${spec.morph}">
         <img class="card-studio-bg" src="/assets/coco-chip-carpet.webp" alt="" width="960" height="717" loading="lazy">
         <div class="card-studio-scrim" aria-hidden="true"></div>
+        <div class="light-particles card-particles" data-particle-field="card" aria-hidden="true"></div>
         <div class="card-top-overlay">
           <span class="card-id-tag tabular">${spec.code}</span>
           ${statusPillHtml(spec.status)}
@@ -709,6 +710,7 @@ if (fichaRoot) {
         <div class="ficha-stage" style="${postureStyle(spec)}">
           <img class="card-studio-bg" src="/assets/coco-chip-stage.webp" alt="" width="1376" height="768" fetchpriority="high">
           <div class="card-studio-scrim" aria-hidden="true"></div>
+          <div class="light-particles card-particles" data-particle-field="card" aria-hidden="true"></div>
           <div class="card-top-overlay">
             <span class="card-id-tag tabular">${spec.code}</span>
             ${statusPillHtml(spec.status)}
@@ -770,3 +772,77 @@ if (fichaRoot) {
     `;
   }
 }
+
+// ============================================================================
+// 6. Compositor-Driven Warm Illumination Particles (2900K Basking Dust Motes)
+// ============================================================================
+
+function mountLightParticles() {
+  const fields = document.querySelectorAll('[data-particle-field]');
+  if (!fields.length) return;
+
+  // Deterministic PRNG (Mulberry32) so particle placement is balanced & reproducible
+  let seed = 0x9e3779b9;
+  const rand = () => {
+    seed |= 0;
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+
+  const PATHS = ['mote-drift-a', 'mote-drift-b', 'mote-drift-c'];
+
+  const CONFIG = {
+    hero: { count: 48, minSize: 2.6, maxSize: 13.5, coneBias: true },
+    catalog: { count: 32, minSize: 2.6, maxSize: 12.0, coneBias: false },
+    projects: { count: 16, minSize: 2.5, maxSize: 10.5, coneBias: false },
+    card: { count: 8, minSize: 2.4, maxSize: 7.2, coneBias: true },
+  };
+
+  fields.forEach((container) => {
+    const kind = container.getAttribute('data-particle-field') || 'catalog';
+    const cfg = CONFIG[kind] || CONFIG.catalog;
+    const frag = document.createDocumentFragment();
+
+    for (let i = 0; i < cfg.count; i += 1) {
+      const mote = document.createElement('span');
+      const rTier = rand();
+      let tier = 'mote-spark';
+      let size = cfg.minSize + rand() * 2.2;
+
+      if (rTier > 0.84) {
+        tier = 'mote-bokeh';
+        size = Math.max(8.5, cfg.maxSize * (0.72 + rand() * 0.28));
+      } else if (rTier > 0.46) {
+        tier = 'mote-glow';
+        size = 4.8 + rand() * Math.min(4.4, cfg.maxSize * 0.4);
+      }
+
+      // Bias ~58% of hero/card particles toward the warm overhead basking cone
+      let x;
+      let y;
+      if (cfg.coneBias && i % 5 !== 0) {
+        const spread = 0.22 + rand() * 0.56; // 22%..78% (visible on mobile & desktop center)
+        x = spread * 100;
+        y = (0.06 + Math.pow(rand(), 1.18) * 0.82) * 100;
+      } else {
+        x = (0.04 + rand() * 0.92) * 100;
+        y = (0.05 + rand() * 0.88) * 100;
+      }
+
+      const duration = (7.2 + rand() * 6.4).toFixed(2);
+      const delay = (-rand() * 13.5).toFixed(2);
+      const pathName = PATHS[i % PATHS.length];
+
+      mote.className = `light-mote ${tier}`;
+      mote.style.cssText = `left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;animation-name:${pathName};animation-duration:${duration}s;animation-delay:${delay}s;`;
+      frag.appendChild(mote);
+    }
+
+    container.appendChild(frag);
+  });
+}
+
+mountLightParticles();
+
